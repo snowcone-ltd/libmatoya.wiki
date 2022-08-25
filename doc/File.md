@@ -17,6 +17,7 @@ These functions are not intended for optimized IO or large files, they are conve
 | [MTY_MoveFile](MTY_MoveFile) | Move a file. |  
 | [MTY_GetDir](MTY_GetDir) | Get a special directory on the filesystem. |  
 | [MTY_GetFileName](MTY_GetFileName) | Parse a path and extract the file name with or without the extension. |  
+| [MTY_GetFileExtension](MTY_GetFileExtension) | Parse a path and extract the file extension. |  
 | [MTY_GetPathPrefix](MTY_GetPathPrefix) | Get all but the final component of a path. |  
 | [MTY_LockFileCreate](MTY_LockFileCreate) | Create an `MTY_LockFile` for signaling resource ownership across processes. |  
 | [MTY_LockFileDestroy](MTY_LockFileDestroy) | Destroy an `MTY_LockFile`. |  
@@ -36,3 +37,4 @@ These functions are not intended for optimized IO or large files, they are conve
 | Name | Value | Details |  
 | ---- | ----- | ------- |  
 | `MTY_PATH_MAX` | `1280` | Maximum size of a full path used internally by `libmatoya`. |  
+| `MTY_FILE_MAX` | `0x40000000` | Maximum size of a file that can be read by `libmatoya`. |  

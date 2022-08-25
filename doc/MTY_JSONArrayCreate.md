@@ -1,8 +1,15 @@
-Create a new JSON array.  
+Create a new `MTY_JSON` array.  
 
 ```C  
-MTY_JSON *MTY_JSONArrayCreate(void);
+MTY_JSON *MTY_JSONArrayCreate(
+    uint32_t len
+);
 ```  
+## Parameters  
+**`len` (`uint32_t`)**  
+
+The number of elements allocated in the array.  
+###  
 ## Return value  
 **`MTY_JSON *`**  
 

@@ -16,6 +16,7 @@ Currently there are only two operations: drawing a quad (rectangle) intended for
 | [MTY_RendererSetUITexture](MTY_RendererSetUITexture) | Set an RGBA texture image for use in [`MTY_DrawData`](MTY_DrawData). |  
 | [MTY_RendererHasUITexture](MTY_RendererHasUITexture) | Check if a texture with `id` has been set. |  
 | [MTY_GetAvailableGFX](MTY_GetAvailableGFX) | Get a list of available graphics APIs on the current OS. |  
+| [MTY_GetDefaultGFX](MTY_GetDefaultGFX) | Get the default graphics API for the current OS. |  
 | [MTY_GetRenderState](MTY_GetRenderState) | Get the current rendering context state. |  
 | [MTY_SetRenderState](MTY_SetRenderState) | Restore a previously acquired `MTY_RenderState`. |  
 | [MTY_FreeRenderState](MTY_FreeRenderState) | Free all resources associated with an `MTY_RenderState`. |  
@@ -29,6 +30,7 @@ Currently there are only two operations: drawing a quad (rectangle) intended for
 | [MTY_Cmd](MTY_Cmd) | UI draw command. |  
 | [MTY_CmdList](MTY_CmdList) | UI draw command list. |  
 | [MTY_DrawData](MTY_DrawData) | UI draw data. |  
+| [MTY_VkDeviceObjects](MTY_VkDeviceObjects) | Vulkan specific device handles. |  
 ### Enumerations  
 | Name | Brief |  
 | ---- | ----- |  
@@ -37,3 +39,4 @@ Currently there are only two operations: drawing a quad (rectangle) intended for
 | [MTY_Filter](MTY_Filter) | Quad texture filtering. |  
 | [MTY_Effect](MTY_Effect) | Quad texture effects. |  
 | [MTY_Rotation](MTY_Rotation) | Quad rotation. |  
+| [MTY_Chroma](MTY_Chroma) | The brief goes here. |  

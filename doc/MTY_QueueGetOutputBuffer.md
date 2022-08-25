@@ -23,7 +23,7 @@ Reference to the next output buffer.
 ###  
 **`size` (`size_t *`)**  
 
-Set to the size of the data available in `buffer`.  
+Set to the size of the data available in `buffer`. May be `NULL`.  
 ###  
 ## Return value  
 **`bool`**  

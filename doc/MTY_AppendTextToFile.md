@@ -8,7 +8,8 @@ This function appends to the file in text mode.
 bool MTY_AppendTextToFile(
     const char * path,
     const char * fmt,
-    ...
+    ...)         MTY_FMT(2,
+    3
 );
 ```  
 ## Parameters  
@@ -20,9 +21,13 @@ Path to the file.
 
 Format string to append.  
 ###  
-**`...`**  
+**`MTY_FMT(2` (`...)`)**  
 
-Variable arguments as specified by `fmt`.  
+  
+###  
+**`3`**  
+
+  
 ###  
 ## Return value  
 **`bool`**  

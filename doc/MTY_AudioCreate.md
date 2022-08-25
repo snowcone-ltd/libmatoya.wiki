@@ -2,9 +2,12 @@ Create an `MTY_Audio` context for playback.
 
 ```C  
 MTY_Audio *MTY_AudioCreate(
-    uint32_t sampleRate,
-    uint32_t minBuffer,
-    uint32_t maxBuffer
+    uint32_t     sampleRate,
+    uint32_t     minBuffer,
+    uint32_t     maxBuffer,
+    uint8_t      channels,
+    const char * deviceID,
+    bool         fallback
 );
 ```  
 ## Parameters  
@@ -19,6 +22,18 @@ The minimum amount of audio in milliseconds that must be queued before playback 
 **`maxBuffer` (`uint32_t`)**  
 
 The maximum amount of audio in milliseconds that can be queued before audio begins getting dropped. The queue will flush to zero, then begin building back towards `minBuffer` again before playback resumes.  
+###  
+**`channels` (`uint8_t`)**  
+
+Number of audio channels.  
+###  
+**`deviceID` (`const char *`)**  
+
+Specify a specific audio device for playback, or `NULL` for the default device. Windows only.  
+###  
+**`fallback` (`bool`)**  
+
+If `deviceID` is not `NULL`, set to `true` to fallback to the default device, or `false` to cause this function to fail and return `NULL`. Windows only.  
 ###  
 ## Return value  
 **`MTY_Audio *`**  

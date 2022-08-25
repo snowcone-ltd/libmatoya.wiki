@@ -8,7 +8,7 @@ const char *MTY_GetPlatformString(
 ## Parameters  
 **`platform` (`uint32_t`)**  
 
-Platform integer returned by [`MTY_GetPlatform`](MTY_GetPlatform) or [`MTY_GetPlatformNoWeb`](MTY_GetPlatformNoWeb).  
+Platform integer returned by [`MTY_GetPlatform`](MTY_GetPlatform) or [`MTY_GetPlatformNoWeb`](MTY_GetPlatformNoWeb). Bytes in the platform integer may be masked out to omit components of the string, i.e. a mask of 0xFFFF will create a string only with the version and not the OS, and a mask of 0xFF000000 will create a string only with the OS.  
 ###  
 ## Return value  
 **`const char *`**  

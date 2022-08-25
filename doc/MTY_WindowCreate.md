@@ -1,15 +1,13 @@
 Create an [`MTY_Window`](App#basic-typedefs), the primary interactive view of an application.  
 
-An [`MTY_Window`](App#basic-typedefs) is a child of the `MTY_App` object, so everywhere a window is referenced the `MTY_App` comes along with it. All functions taking an [`MTY_Window`](App#basic-typedefs) as an argument are designed to handle invalid windows, which are integers.
-
- A window can be created without a graphics context and once can be set later via [`MTY_WindowSetGFX`](MTY_WindowSetGFX). On Apple platforms the graphics context must be set on the main thread.
-
- Direct3D 9 has quirks if the context is created on the main thread and is then used on a secondary thread, so in this case you should create the window on the main thread without a graphics context and call [`MTY_WindowSetGFX`](MTY_WindowSetGFX) on the thread that is doing the rendering.  
+An [`MTY_Window`](App#basic-typedefs) is a child of the `MTY_App` object, so everywhere a window is referenced the `MTY_App` comes along with it. All functions taking an [`MTY_Window`](App#basic-typedefs) as an argument are designed to handle invalid windows, which are integers.  
 
 ```C  
 MTY_Window MTY_WindowCreate(
-    MTY_App *              app,
-    const MTY_WindowDesc * desc
+    MTY_App *         app,
+    const char *      title,
+    const MTY_Frame * frame,
+    MTY_Window        index
 );
 ```  
 ## Parameters  
@@ -17,9 +15,17 @@ MTY_Window MTY_WindowCreate(
 
 The `MTY_App`.  
 ###  
-**`desc` ([`const MTY_WindowDesc *`](MTY_WindowDesc))**  
+**`title` (`const char *`)**  
 
-The window's creation properties.  
+The title of the window.  
+###  
+**`frame` ([`const MTY_Frame *`](MTY_Frame))**  
+
+The window's size and position. Use [`MTY_MakeDefaultFrame`](MTY_MakeDefaultFrame) or [`MTY_WindowGetFrame`](MTY_WindowGetFrame) to fill a frame more precisely. This function expects unscaled values. May be `NULL` for sensible defaults.  
+###  
+**`index` ([`MTY_Window`](App#basic-typedefs))**  
+
+Attempt to create the window with the specified index. If the index is already taken, the first available is used.  
 ###  
 ## Return value  
 **[`MTY_Window`](App#basic-typedefs)**  

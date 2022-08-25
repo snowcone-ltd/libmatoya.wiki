@@ -23,7 +23,7 @@ Reference to a pointer set via [`MTY_QueuePushPtr`](MTY_QueuePushPtr).
 ###  
 **`size` (`size_t *`)**  
 
-Set to the `size` passed to [`MTY_QueuePushPtr`](MTY_QueuePushPtr).  
+Set to the `size` passed to [`MTY_QueuePushPtr`](MTY_QueuePushPtr). May be `NULL`.  
 ###  
 ## Return value  
 **`bool`**  

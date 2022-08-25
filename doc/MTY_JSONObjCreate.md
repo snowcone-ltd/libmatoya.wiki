@@ -1,4 +1,4 @@
-Create a new JSON object.  
+Create a new `MTY_JSON` object.  
 
 ```C  
 MTY_JSON *MTY_JSONObjCreate(void);

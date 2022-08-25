@@ -1,5 +1,7 @@
 Serialize an `MTY_JSON` item and write it to a file.  
 
+This function "pretty prints" the JSON, adding spaces, newlines, and tabs where appropriate.  
+
 ```C  
 bool MTY_JSONWriteFile(
     const char *     path,

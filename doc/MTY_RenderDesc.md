@@ -4,8 +4,12 @@ Description of a render operation.
 typedef struct {
     MTY_ColorFormat format;
     MTY_Rotation    rotation;
+    MTY_Chroma      chroma;
     MTY_Filter      filter;
-    MTY_Effect      effect;
+    MTY_Effect      effects[2];
+    float           levels[2];
+    bool            fullRangeYUV;
+    bool            multiplyYUV;
     uint32_t        imageWidth;
     uint32_t        imageHeight;
     uint32_t        cropWidth;
@@ -25,13 +29,29 @@ The color format of a raw image.
 
 Rotation applied to the image.  
 ###  
+**`chroma` ([`MTY_Chroma`](MTY_Chroma))**  
+
+Color subsampling, chroma layout for planar YUV formats.  
+###  
 **`filter` ([`MTY_Filter`](MTY_Filter))**  
 
 Filter applied to the image.  
 ###  
-**`effect` ([`MTY_Effect`](MTY_Effect))**  
+**`effects[2]` ([`MTY_Effect`](MTY_Effect))**  
 
-Effect applied to the image.  
+Effects applied to the image.  
+###  
+**`levels[2]` (`float`)**  
+
+Intensity of the applied `effects` between `0.0f` and `1.0f`.  
+###  
+**`fullRangeYUV` (`bool`)**  
+
+Use the full 0-255 color range for YUV formats.  
+###  
+**`multiplyYUV` (`bool`)**  
+
+Properly normalize 10-bit YUV formats if not already done.  
 ###  
 **`imageWidth` (`uint32_t`)**  
 

@@ -6,7 +6,8 @@ Warning: Be careful with your format string, if it is incorrect this function wi
 void MTY_ShowMessageBox(
     const char * title,
     const char * fmt,
-    ...
+    ...)         MTY_FMT(2,
+    3
 );
 ```  
 ## Parameters  
@@ -18,9 +19,13 @@ Title of the message box.
 
 Format string for the body of the message box.  
 ###  
-**`...`**  
+**`MTY_FMT(2` (`...)`)**  
 
-Variable arguments as specified by `fmt`.  
+  
+###  
+**`3`**  
+
+  
 ###  
 ## Platform support  
 <img alt="Windows" src="https://user-images.githubusercontent.com/328897/112064361-3562db80-8b39-11eb-8fe9-df54341ea976.png" />&nbsp;&nbsp; <img alt="macOS" src="https://user-images.githubusercontent.com/328897/112064362-3562db80-8b39-11eb-859a-69bf5ad3f704.png" />&nbsp;&nbsp;  

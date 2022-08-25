@@ -1,11 +1,9 @@
 Get the width and height of the screen where the window currently resides.  
 
 ```C  
-bool MTY_WindowGetScreenSize(
+MTY_Size MTY_WindowGetScreenSize(
     MTY_App *  app,
-    MTY_Window window,
-    uint32_t * width,
-    uint32_t * height
+    MTY_Window window
 );
 ```  
 ## Parameters  
@@ -17,18 +15,10 @@ The `MTY_App`.
 
 An [`MTY_Window`](App#basic-typedefs).  
 ###  
-**`width` (`uint32_t *`)**  
-
-The width of the screen where the window resides.  
-###  
-**`height` (`uint32_t *`)**  
-
-The height of the screen where the window resides.  
-###  
 ## Return value  
-**`bool`**  
+**[`MTY_Size`](MTY_Size)**  
 
-Returns `true` on success, `false` on failure. Call [`MTY_GetLog`](MTY_GetLog) for details.  
+Width and height of the screen where the window currently resides.  
 ## Platform support  
 <img alt="Windows" src="https://user-images.githubusercontent.com/328897/112064361-3562db80-8b39-11eb-8fe9-df54341ea976.png" />&nbsp;&nbsp; <img alt="macOS" src="https://user-images.githubusercontent.com/328897/112064362-3562db80-8b39-11eb-859a-69bf5ad3f704.png" />&nbsp;&nbsp; <img alt="Android" src="https://user-images.githubusercontent.com/328897/112064358-34ca4500-8b39-11eb-8459-bd827e13a100.png" />&nbsp;&nbsp; <img alt="Linux" src="https://user-images.githubusercontent.com/328897/112064357-34ca4500-8b39-11eb-93d6-20221f3b1bdf.png" />&nbsp;&nbsp; <img alt="Web" src="https://user-images.githubusercontent.com/328897/112064359-34ca4500-8b39-11eb-93f8-575813e10b01.png" />&nbsp;&nbsp;  
 ## See also  

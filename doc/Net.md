@@ -14,18 +14,13 @@ These functions are capable of making secure connections.
 | [MTY_HttpAsyncRequest](MTY_HttpAsyncRequest) | Dispatch an HTTP request to the global HTTP thread pool. |  
 | [MTY_HttpAsyncPoll](MTY_HttpAsyncPoll) | Poll the global HTTP thread pool for a response. |  
 | [MTY_HttpAsyncClear](MTY_HttpAsyncClear) | Free all resources associated with a thread in the global HTTP thread pool. |  
-| [MTY_WebSocketListen](MTY_WebSocketListen) | Listen for incoming WebSocket connections. |  
-| [MTY_WebSocketAccept](MTY_WebSocketAccept) | Accept a new WebSocket connection. |  
 | [MTY_WebSocketConnect](MTY_WebSocketConnect) | Connect to a WebSocket endpoint. |  
 | [MTY_WebSocketDestroy](MTY_WebSocketDestroy) | Destroy a WebSocket. |  
 | [MTY_WebSocketRead](MTY_WebSocketRead) | Read a message from a WebSocket. |  
 | [MTY_WebSocketWrite](MTY_WebSocketWrite) | Write a message to a WebSocket. |  
 | [MTY_WebSocketGetCloseCode](MTY_WebSocketGetCloseCode) | Get the 16-bit close code after a WebSocket connection has been terminated. |  
-### Function Typedefs  
-| Name | Brief |  
-| ---- | ----- |  
-| [MTY_HttpAsyncFunc](MTY_HttpAsyncFunc) | Function that is executed on a thread after an HTTP response is received. |  
 ### Literals  
 | Name | Value | Details |  
 | ---- | ----- | ------- |  
 | `MTY_URL_MAX` | `1024` | Maximum size of a URL used internally by `libmatoya`. |  
+| `MTY_RES_MAX` | `0x40000000` | Maximum size of an HTTP response that can be read by `libmatoya`. |  

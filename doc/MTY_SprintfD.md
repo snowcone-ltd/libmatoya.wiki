@@ -7,7 +7,8 @@ For more information, see `snprintf` from the C standard library.
 ```C  
 char *MTY_SprintfD(
     const char * fmt,
-    ...
+    ...)         MTY_FMT(1,
+    2
 );
 ```  
 ## Parameters  
@@ -15,9 +16,13 @@ char *MTY_SprintfD(
 
 Format string.  
 ###  
-**`...`**  
+**`MTY_FMT(1` (`...)`)**  
 
-Variable arguments as specified by `fmt`.  
+  
+###  
+**`2`**  
+
+  
 ###  
 ## Return value  
 **`char *`**  

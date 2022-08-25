@@ -15,8 +15,10 @@ typedef struct {
         MTY_DropEvent       drop;
         MTY_PenEvent        pen;
         MTY_KeyEvent        key;
+        MTY_HIDEvent        hid;
                             
         const char *        reopenArg;
+        const char *        webviewText;
         uint32_t            hotkey;
         uint32_t            trayID;
         char                text[8];
@@ -61,9 +63,17 @@ Valid on [`MTY_EVENT_PEN`](MTY_EventType).
 
 Valid on [`MTY_EVENT_KEY`](MTY_EventType).  
 ###  
+**`hid` ([`MTY_HIDEvent`](MTY_HIDEvent))**  
+
+Valid on [`MTY_EVENT_HID`](MTY_EventType).  
+###  
 **`reopenArg` (`const char *`)**  
 
 Valid on [`MTY_EVENT_REOPEN`](MTY_EventType), the argument supplied.  
+###  
+**`webviewText` (`const char *`)**  
+
+Valid on [`MTY_EVENT_WEBVIEW_TEXT`](MTY_EventType), text sent from the WebView's JavaScript enitronment.  
 ###  
 **`hotkey` (`uint32_t`)**  
 

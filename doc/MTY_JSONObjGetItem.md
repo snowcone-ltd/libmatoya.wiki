@@ -1,4 +1,4 @@
-Get an item from a JSON object.  
+Get an item from an `MTY_JSON` object.  
 
 ```C  
 const MTY_JSON *MTY_JSONObjGetItem(

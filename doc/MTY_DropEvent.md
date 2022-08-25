@@ -18,7 +18,7 @@ A buffer containing the contents of the file.
 ###  
 **`size` (`size_t`)**  
 
-The size of `data`.  
+The size of `buf`.  
 ###  
 ## See also  
 [Module: App](App)  

@@ -24,23 +24,33 @@
                         "brief": "OpenGL/GLES."
                     },
                     {
-                        "name": "MTY_GFX_D3D9",
+                        "name": "MTY_GFX_VK",
                         "value": "2",
+                        "brief": "Vulkan. Not available on Apple OS's."
+                    },
+                    {
+                        "name": "MTY_GFX_D3D9",
+                        "value": "3",
                         "brief": "Direct3D 9. Windows only."
                     },
                     {
                         "name": "MTY_GFX_D3D11",
-                        "value": "3",
+                        "value": "4",
                         "brief": "Direct3D 11. Windows only."
                     },
                     {
+                        "name": "MTY_GFX_D3D12",
+                        "value": "5",
+                        "brief": "Direct3D 12. Windows only."
+                    },
+                    {
                         "name": "MTY_GFX_METAL",
-                        "value": "4",
+                        "value": "6",
                         "brief": "Metal. Apple only."
                     },
                     {
                         "name": "MTY_GFX_MAX",
-                        "value": "5",
+                        "value": "7",
                         "brief": "Maximum number of 3D graphics APIs."
                     }
                 ],
@@ -55,34 +65,64 @@
                         "brief": "Unknown color format."
                     },
                     {
-                        "name": "MTY_COLOR_FORMAT_RGBA",
+                        "name": "MTY_COLOR_FORMAT_BGRA",
                         "value": "1",
-                        "brief": "8-bits per channel RGBA."
+                        "brief": "32-bit BGRA, 8 bits per channel."
                     },
                     {
-                        "name": "MTY_COLOR_FORMAT_NV12",
+                        "name": "MTY_COLOR_FORMAT_RGBA",
                         "value": "2",
-                        "brief": "4:2:0 full W/H Y plane followed by an interleaved half W/H UV plane."
+                        "brief": "32-bit RGBA, 8 bits per channel."
                     },
                     {
-                        "name": "MTY_COLOR_FORMAT_I420",
+                        "name": "MTY_COLOR_FORMAT_BGR565",
                         "value": "3",
-                        "brief": "4:2:0 full W/H Y plane followed by a half W/H U plane followed by a half W/H V plane."
+                        "brief": "16-bit BGR, 5 bits B, 6 bits G, 5 bits R."
                     },
                     {
-                        "name": "MTY_COLOR_FORMAT_I444",
+                        "name": "MTY_COLOR_FORMAT_BGRA5551",
                         "value": "4",
-                        "brief": "4:4:4 full W/H consecutive Y, U, V planes."
+                        "brief": "16-bit BGRA, 5 bits per BGR, 1 bit A."
                     },
                     {
-                        "name": "MTY_COLOR_FORMAT_NV16",
+                        "name": "MTY_COLOR_FORMAT_AYUV",
                         "value": "5",
-                        "brief": "4:2:2 full W/H Y plane followed by an interleaved half W full H UV plane."
+                        "brief": "32-bit 4:4:4 AYUV, 8 bits per channel."
                     },
                     {
-                        "name": "MTY_COLOR_FORMAT_RGB565",
+                        "name": "MTY_COLOR_FORMAT_Y410",
                         "value": "6",
-                        "brief": "5-bits red, 6-bits green, 5-bits blue RGBA."
+                        "brief": "32-bit 4:4:4 YUVA, 10 bits per YUV, 2 bits A."
+                    },
+                    {
+                        "name": "MTY_COLOR_FORMAT_Y416",
+                        "value": "7",
+                        "brief": "64-bit 4:4:4 YUVA, 16 bits per channel."
+                    },
+                    {
+                        "name": "MTY_COLOR_FORMAT_2PLANES",
+                        "value": "8",
+                        "brief": "1 plane Y, 1 plane interleaved UV, 8 bits per channel."
+                    },
+                    {
+                        "name": "MTY_COLOR_FORMAT_3PLANES",
+                        "value": "9",
+                        "brief": "3 consecutive planes of YUV, 8 bits per channel."
+                    },
+                    {
+                        "name": "MTY_COLOR_FORMAT_2PLANES_16",
+                        "value": "10",
+                        "brief": "1 plane Y, 1 plane interleaved UV, 16 bits per channel."
+                    },
+                    {
+                        "name": "MTY_COLOR_FORMAT_3PLANES_16",
+                        "value": "11",
+                        "brief": "3 consecutive planes of YUV, 16 bits per channel."
+                    },
+                    {
+                        "name": "MTY_COLOR_FORMAT_MAX",
+                        "value": "12",
+                        "brief": "Maximum number of color formats."
                     }
                 ],
                 "brief": "Raw image color formats."
@@ -93,22 +133,12 @@
                     {
                         "name": "MTY_FILTER_NEAREST",
                         "value": "0",
-                        "brief": "Nearest neighbor filter by the GPU, can cause shimmering."
+                        "brief": "Nearest neighbor filter, can cause shimmering."
                     },
                     {
                         "name": "MTY_FILTER_LINEAR",
                         "value": "1",
-                        "brief": "Bilinear filter by the GPU, can cause noticeable blurring."
-                    },
-                    {
-                        "name": "MTY_FILTER_GAUSSIAN_SHARP",
-                        "value": "2",
-                        "brief": "A softer nearest neighbor filter applied via shader."
-                    },
-                    {
-                        "name": "MTY_FILTER_GAUSSIAN_SOFT",
-                        "value": "3",
-                        "brief": "A sharper bilinear filter applied via shader."
+                        "brief": "Bilinear interpolation filter, can cause noticeable blurring."
                     }
                 ],
                 "brief": "Quad texture filtering."
@@ -124,12 +154,12 @@
                     {
                         "name": "MTY_EFFECT_SCANLINES",
                         "value": "1",
-                        "brief": "A scanline effect applied every other line."
+                        "brief": "A scanline effect simulating a 480i CRT television."
                     },
                     {
-                        "name": "MTY_EFFECT_SCANLINES_X2",
+                        "name": "MTY_EFFECT_SHARPEN",
                         "value": "2",
-                        "brief": "A scanline effect applied every two lines."
+                        "brief": "Sharpens bilinear filter."
                     }
                 ],
                 "brief": "Quad texture effects."
@@ -159,6 +189,26 @@
                     }
                 ],
                 "brief": "Quad rotation."
+            },
+            {
+                "name": "MTY_Chroma",
+                "values": [
+                    {
+                        "name": "MTY_CHROMA_444",
+                        "value": "0",
+                        "brief": "Full width, full height UV."
+                    },
+                    {
+                        "name": "MTY_CHROMA_422",
+                        "value": "1",
+                        "brief": "Half width, full height UV."
+                    },
+                    {
+                        "name": "MTY_CHROMA_420",
+                        "value": "2",
+                        "brief": "Half width, half height UV."
+                    }
+                ]
             }
         ],
         "functions": [
@@ -354,6 +404,19 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_GetDefaultGFX",
+                "type": "MTY_GFX",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Get the default graphics API for the current OS.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_GetRenderState",
                 "type": "MTY_RenderState *",
                 "args": [
@@ -435,14 +498,34 @@
                         "brief": "Rotation applied to the image."
                     },
                     {
+                        "type": "MTY_Chroma",
+                        "name": "chroma",
+                        "brief": "Color subsampling, chroma layout for planar YUV formats."
+                    },
+                    {
                         "type": "MTY_Filter",
                         "name": "filter",
                         "brief": "Filter applied to the image."
                     },
                     {
                         "type": "MTY_Effect",
-                        "name": "effect",
-                        "brief": "Effect applied to the image."
+                        "name": "effects[2]",
+                        "brief": "Effects applied to the image."
+                    },
+                    {
+                        "type": "float",
+                        "name": "levels[2]",
+                        "brief": "Intensity of the applied `effects` between `0.0f` and `1.0f`."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "fullRangeYUV",
+                        "brief": "Use the full 0-255 color range for YUV formats."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "multiplyYUV",
+                        "brief": "Properly normalize 10-bit YUV formats if not already done."
                     },
                     {
                         "type": "uint32_t",
@@ -672,6 +755,22 @@
                     }
                 ],
                 "brief": "UI draw data."
+            },
+            {
+                "name": "MTY_VkDeviceObjects",
+                "members": [
+                    {
+                        "type": "void *",
+                        "name": "device",
+                        "brief": "VkDevice"
+                    },
+                    {
+                        "type": "const void *",
+                        "name": "physicalDeviceMemoryProperties",
+                        "brief": "VkPhysicalDeviceMemoryProperties"
+                    }
+                ],
+                "brief": "Vulkan specific device handles."
             }
         ]
     },
@@ -794,6 +893,31 @@
                         "name": "MTY_EVENT_MOVE",
                         "value": "21",
                         "brief": "The window's top left corner has moved."
+                    },
+                    {
+                        "name": "MTY_EVENT_WEBVIEW_READY",
+                        "value": "22",
+                        "brief": "WebView has loaded and is listening for text. This will also fire if the WebView is reloaded."
+                    },
+                    {
+                        "name": "MTY_EVENT_WEBVIEW_TEXT",
+                        "value": "23",
+                        "brief": "Text sent from the WebView's JavaScript environment."
+                    },
+                    {
+                        "name": "MTY_EVENT_WEBVIEW_KEY",
+                        "value": "24",
+                        "brief": "Key event from the WebView if input passthrough is enabled."
+                    },
+                    {
+                        "name": "MTY_EVENT_WEBVIEW_HOTKEY",
+                        "value": "25",
+                        "brief": "Hotkey event from the WebView if input passthrough is enabled."
+                    },
+                    {
+                        "name": "MTY_EVENT_HID",
+                        "value": "26",
+                        "brief": "An HID input report generated by certain controllers."
                     }
                 ],
                 "brief": "App events.",
@@ -1209,7 +1333,7 @@
                     },
                     {
                         "name": "MTY_KEY_NUM_LOCK",
-                        "value": "0x045",
+                        "value": "0x145",
                         "brief": "Num Lock"
                     },
                     {
@@ -1219,7 +1343,7 @@
                     },
                     {
                         "name": "MTY_KEY_PAUSE",
-                        "value": "0x146",
+                        "value": "0x045",
                         "brief": "Pause/Break"
                     },
                     {
@@ -1756,11 +1880,6 @@
                         "name": "MTY_PEN_FLAG_ERASER",
                         "value": "0x08",
                         "brief": "The eraser is touching the drawing surface."
-                    },
-                    {
-                        "name": "MTY_PEN_FLAG_BARREL",
-                        "value": "0x10",
-                        "brief": "The pen's barrel button is held down."
                     }
                 ],
                 "brief": "Pen attributes."
@@ -1824,22 +1943,6 @@
                 "brief": "Scope of an operation."
             },
             {
-                "name": "MTY_Origin",
-                "values": [
-                    {
-                        "name": "MTY_ORIGIN_CENTER",
-                        "value": "0",
-                        "brief": "Position window relative to the center of the screen."
-                    },
-                    {
-                        "name": "MTY_ORIGIN_ABSOLUTE",
-                        "value": "1",
-                        "brief": "Position widow relative to the top left corner of the screen."
-                    }
-                ],
-                "brief": "Origin point for window positioning."
-            },
-            {
                 "name": "MTY_InputMode",
                 "values": [
                     {
@@ -1881,6 +1984,48 @@
                 ],
                 "brief": "State of a window's graphics context.",
                 "details": "On most platforms, changes to the context state are rare but are possible on extreme events like the GPU getting removed. On Android the context can be recreated frequently when the app moves in and out of focus."
+            },
+            {
+                "name": "MTY_WindowType",
+                "values": [
+                    {
+                        "name": "MTY_WINDOW_NORMAL",
+                        "value": "0x0",
+                        "brief": "Normal resizable, bordered window."
+                    },
+                    {
+                        "name": "MTY_WINDOW_HIDDEN",
+                        "value": "0x1",
+                        "brief": "Window is hidden without any visible elements."
+                    },
+                    {
+                        "name": "MTY_WINDOW_FULLSCREEN",
+                        "value": "0x2",
+                        "brief": "Window is in fullscreen mode."
+                    },
+                    {
+                        "name": "MTY_WINDOW_MAXIMIZED",
+                        "value": "0x4",
+                        "brief": "Window is maximized (zoomed)."
+                    }
+                ],
+                "brief": "Window modes and behaviors."
+            },
+            {
+                "name": "MTY_WebViewFlag",
+                "values": [
+                    {
+                        "name": "MTY_WEBVIEW_FLAG_URL",
+                        "value": "0x1",
+                        "brief": "The `source` argument to MTY_WindowSetWebView will be treated as a URL, otherwise `source` will be loaded directly as HTML."
+                    },
+                    {
+                        "name": "MTY_WEBVIEW_FLAG_DEBUG",
+                        "value": "0x2",
+                        "brief": "Debugging tools enabled."
+                    }
+                ],
+                "brief": "WebView flags set during creation."
             }
         ],
         "functions": [
@@ -2505,6 +2650,92 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_AppGetControllerDeviceName",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "ctx",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "id",
+                        "brief": "A controller `id` found via MTY_EVENT_CONTROLLER or MTY_EVENT_CONNECT."
+                    }
+                ],
+                "brief": "Get the device name of a controller.",
+                "support": "Windows",
+                "returns": "The device name of the controller on success, NULL if the controller does not exist or the controller's device name is not available."
+            },
+            {
+                "name": "MTY_AppGetControllerType",
+                "type": "MTY_CType",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "ctx",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "id",
+                        "brief": "A controller `id` found via MTY_EVENT_CONTROLLER or MTY_EVENT_CONNECT."
+                    }
+                ],
+                "brief": "Get the type of controller.",
+                "support": "Windows macOS",
+                "returns": "The type of controller on success, MTY_CTYPE_DEFAULT if the controller does not exist or the controller type is not available."
+            },
+            {
+                "name": "MTY_AppEnableHIDEvents",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "ctx",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "enable",
+                        "brief": "Set true to enable HID input reports, false to disable them."
+                    }
+                ],
+                "brief": "Enable or disable HID input reports from certain controllers.",
+                "details": "If enabled, all controllers except XInput controllers will generate input report events.",
+                "support": "Windows macOS"
+            },
+            {
+                "name": "MTY_AppSubmitHIDReport",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "ctx",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "id",
+                        "brief": "A controller `id` found via MTY_EVENT_CONTROLLER or MTY_EVENT_CONNECT."
+                    },
+                    {
+                        "type": "const void *",
+                        "name": "report",
+                        "brief": "The HID output report."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "size",
+                        "brief": "The size of `report`."
+                    }
+                ],
+                "brief": "Submit an HID output report to a controller.",
+                "details": "Be careful to make sure the report is compatible with the device!",
+                "support": "Windows macOS"
+            },
+            {
                 "name": "MTY_AppIsPenEnabled",
                 "type": "bool",
                 "args": [
@@ -2569,6 +2800,24 @@
                 "support": "Android"
             },
             {
+                "name": "MTY_AppSetWMsgFunc",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "ctx",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_WMsgFunc",
+                        "name": "func",
+                        "brief": "Function called internally for each window message. Setting this to NULL will remove any existing handler."
+                    }
+                ],
+                "brief": "Set a custom window message handler for the app.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_WindowCreate",
                 "type": "MTY_Window",
                 "args": [
@@ -2578,13 +2827,23 @@
                         "brief": "The MTY_App."
                     },
                     {
-                        "type": "const MTY_WindowDesc *",
-                        "name": "desc",
-                        "brief": "The window's creation properties."
+                        "type": "const char *",
+                        "name": "title",
+                        "brief": "The title of the window."
+                    },
+                    {
+                        "type": "const MTY_Frame *",
+                        "name": "frame",
+                        "brief": "The window's size and position. Use MTY_MakeDefaultFrame or MTY_WindowGetFrame to fill a frame more precisely. This function expects unscaled values. May be NULL for sensible defaults."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "index",
+                        "brief": "Attempt to create the window with the specified index. If the index is already taken, the first available is used."
                     }
                 ],
                 "brief": "Create an MTY_Window, the primary interactive view of an application.",
-                "details": "An MTY_Window is a child of the MTY_App object, so everywhere a window is referenced the MTY_App comes along with it. All functions taking an MTY_Window as an argument are designed to handle invalid windows, which are integers.\n\n A window can be created without a graphics context and once can be set later via MTY_WindowSetGFX. On Apple platforms the graphics context must be set on the main thread.\n\n Direct3D 9 has quirks if the context is created on the main thread and is then used on a secondary thread, so in this case you should create the window on the main thread without a graphics context and call MTY_WindowSetGFX on the thread that is doing the rendering.",
+                "details": "An MTY_Window is a child of the MTY_App object, so everywhere a window is referenced the MTY_App comes along with it. All functions taking an MTY_Window as an argument are designed to handle invalid windows, which are integers.",
                 "returns": "On success, a value between 0 and MTY_WINDOW_MAX is returned.\n\n On failure, -1 is returned. Call MTY_GetLog for details.\n\n The returned MTY_Window may be destroyed with MTY_WindowDestroy, or destroyed during MTY_AppDestroy which destroys all windows.",
                 "support": "Windows macOS Android Linux Web"
             },
@@ -2608,7 +2867,7 @@
             },
             {
                 "name": "MTY_WindowGetSize",
-                "type": "bool",
+                "type": "MTY_Size",
                 "args": [
                     {
                         "type": "MTY_App *",
@@ -2619,24 +2878,32 @@
                         "type": "MTY_Window",
                         "name": "window",
                         "brief": "An MTY_Window."
-                    },
-                    {
-                        "type": "uint32_t *",
-                        "name": "width",
-                        "brief": "Set to the width of the client area of the window."
-                    },
-                    {
-                        "type": "uint32_t *",
-                        "name": "height",
-                        "brief": "Set to the height of the client area of the window."
                     }
                 ],
-                "brief": "Get a window's width and height.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
+                "brief": "Get a window's current client area width and height.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_WindowGetPosition",
+                "name": "MTY_WindowGetFrame",
+                "type": "MTY_Frame",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    }
+                ],
+                "brief": "Get a window's normalized size and position.",
+                "details": "This function can be used to query the \"restored\" size and position of a window even when it is maximized or in fullscreen mode. It also will always return unscaled values taking into account the screen's current scaling setting. The returned MTY_Frame can be passed directly into MTY_WindowCreate or MTY_WindowSetFrame.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WindowSetFrame",
                 "type": "void",
                 "args": [
                     {
@@ -2650,23 +2917,17 @@
                         "brief": "An MTY_Window."
                     },
                     {
-                        "type": "int32_t *",
-                        "name": "x",
-                        "brief": "Set to the horizontal position of the window's left edge."
-                    },
-                    {
-                        "type": "int32_t *",
-                        "name": "y",
-                        "brief": "Set to the vertical position of the window's top edge."
+                        "type": "const MTY_Frame *",
+                        "name": "frame",
+                        "brief": "An MTY_Frame containing the window's size and position. This function expects unscaled values."
                     }
                 ],
-                "brief": "Get the `x` and `y` coordinates of the window's top left corner.",
-                "details": "These coordinates include the window border, title bar, and shadows.",
+                "brief": "Set a window's size and position.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_WindowGetScreenSize",
-                "type": "bool",
+                "name": "MTY_WindowSetMinSize",
+                "type": "void",
                 "args": [
                     {
                         "type": "MTY_App *",
@@ -2679,18 +2940,35 @@
                         "brief": "An MTY_Window."
                     },
                     {
-                        "type": "uint32_t *",
-                        "name": "width",
-                        "brief": "The width of the screen where the window resides."
+                        "type": "uint32_t",
+                        "name": "minWidth",
+                        "brief": "The window's minimum possible width."
                     },
                     {
-                        "type": "uint32_t *",
-                        "name": "height",
-                        "brief": "The height of the screen where the window resides."
+                        "type": "uint32_t",
+                        "name": "minHeight",
+                        "brief": "The window's minimum possible height."
+                    }
+                ],
+                "brief": "Set a window's minimum size.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WindowGetScreenSize",
+                "type": "MTY_Size",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
                     }
                 ],
                 "brief": "Get the width and height of the screen where the window currently resides.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3054,31 +3332,6 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_WindowMakeCurrent",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "MTY_App *",
-                        "name": "app",
-                        "brief": "The MTY_App."
-                    },
-                    {
-                        "type": "MTY_Window",
-                        "name": "window",
-                        "brief": "An MTY_Window."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "current",
-                        "brief": "Set true to make the context current, false to make it not current."
-                    }
-                ],
-                "brief": "Make the window's context current or not current on the calling thread.",
-                "details": "This has no effect if the window is not using MTY_GFX_GL. It is recommended that you first make the context not current on one thread before making it current on another. All windows using MTY_GFX_GL are created with the context not current.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
                 "name": "MTY_WindowPresent",
                 "type": "void",
                 "args": [
@@ -3091,11 +3344,6 @@
                         "type": "MTY_Window",
                         "name": "window",
                         "brief": "An MTY_Window."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "numFrames",
-                        "brief": "The number of frames to wait before presenting, otherwise known as the swap interval. Specifying 0 frames means do not wait, 1 means the next frame, and so on."
                     }
                 ],
                 "brief": "Present all pending draw operations.",
@@ -3145,6 +3393,7 @@
                     }
                 ],
                 "brief": "Set the window's graphics API.",
+                "details": "This function should be called on the thread that is doing the rendering.",
                 "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
                 "support": "Windows macOS Android Linux Web"
             },
@@ -3165,6 +3414,236 @@
                 ],
                 "brief": "Get the graphics context's current state.",
                 "details": "The context state can inform you if your textures need to be reloaded.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WindowGetNative",
+                "type": "void *",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    }
+                ],
+                "brief": "Get the OS's native window.",
+                "details": "This function will return an `HWND` on Windows, an `NSWindow *` on macOS, and an `ANativeWindow *` on Android.",
+                "support": "Windows macOS Android"
+            },
+            {
+                "name": "MTY_WindowSetWebView",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "dir",
+                        "brief": "Path to where temporary files related to the WebView will be stored. Windows only."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "source",
+                        "brief": "Source content to be loaded by the WebView. This argument can either be a URL or direct HTML depending on the value of `flags`."
+                    },
+                    {
+                        "type": "MTY_WebViewFlag",
+                        "name": "flags",
+                        "brief": "Flags specifying various WebView behaviors."
+                    }
+                ],
+                "brief": "Set a WebView overlaying a native window.",
+                "details": "This will essentially overlay an entire web browser over the native window. To communicate with the WebView, see MTY_WebViewSendText and MTY_EVENT_WEBVIEW_TEXT. The WebView is based off of Windows' WebView2 system shipped with Windows 11 and Apple's WKWebView framework.",
+                "support": "Windows macOS",
+                "returns": "Returns true on success, false if the WebView failed to be set or already exists."
+            },
+            {
+                "name": "MTY_WindowRemoveWebView",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    }
+                ],
+                "brief": "Remove the WebView from a window.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewExists",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    }
+                ],
+                "brief": "Check if a WebView exists on a window.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewShow",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "show",
+                        "brief": "Set true to show the WebView, false to hide it."
+                    }
+                ],
+                "brief": "Show or hide the WebView.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewIsVisible",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    }
+                ],
+                "brief": "Check if the WebView is visible.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewSendText",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "text",
+                        "brief": "UTF-8 string to be sent."
+                    }
+                ],
+                "brief": "Send text to the WebView's JavaScript environment.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewReload",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    }
+                ],
+                "brief": "Reload the WebView.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewSetInputPassthrough",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "passthrough",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Enable or disable input passthrough from the WebView.",
+                "details": "When input passthrough is enabled, keyboard events from the JavaScript environment will be automatically converted into MTY_Event events. See MTY_EventType for details.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_MakeDefaultFrame",
+                "type": "MTY_Frame",
+                "args": [
+                    {
+                        "type": "int32_t",
+                        "name": "x",
+                        "brief": "The window's horizontal offset from the center of the primary screen."
+                    },
+                    {
+                        "type": "int32_t",
+                        "name": "y",
+                        "brief": "The window's vertical offset from the center of the primary screen."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "w",
+                        "brief": "The window's unscaled width."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "h",
+                        "brief": "The window's unscaled height."
+                    },
+                    {
+                        "type": "float",
+                        "name": "maxHeight",
+                        "brief": "Between 0.0f and 1.0f, limit the frame's height to a percentage of the primary screen's height. The frame's width is adjusted accordingly keeping the original aspect ratio intact. This calculation is based on the final scaled height of the window."
+                    }
+                ],
+                "brief": "Fill an MTY_Frame taking the current display settings into account.",
+                "details": "The returned MTY_Frame can be passed directly to MTY_WindowCreate or MTY_WindowSetFrame.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3350,7 +3829,7 @@
                     {
                         "type": "size_t",
                         "name": "size",
-                        "brief": "The size of `data`."
+                        "brief": "The size of `buf`."
                     }
                 ],
                 "brief": "File drop event."
@@ -3426,6 +3905,43 @@
                     }
                 ],
                 "brief": "Controller state event."
+            },
+            {
+                "name": "MTY_HIDEvent",
+                "members": [
+                    {
+                        "type": "const void *",
+                        "name": "report",
+                        "brief": "The HID input report."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "size",
+                        "brief": "Size in bytes of `report`."
+                    },
+                    {
+                        "type": "MTY_CType",
+                        "name": "type",
+                        "brief": "Game controller type."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "id",
+                        "brief": "Assigned controller `id`."
+                    },
+                    {
+                        "type": "uint16_t",
+                        "name": "vid",
+                        "brief": "HID Vendor ID."
+                    },
+                    {
+                        "type": "uint16_t",
+                        "name": "pid",
+                        "brief": "HID Product ID."
+                    }
+                ],
+                "brief": "HID input report from certain controllers.",
+                "details": "If enabled via MTY_AppEnableHIDEvents, all controllers except XInput controllers will generate input report events."
             },
             {
                 "name": "MTY_PenEvent",
@@ -3527,6 +4043,11 @@
                         "brief": "Valid on MTY_EVENT_KEY."
                     },
                     {
+                        "type": "MTY_HIDEvent",
+                        "name": "hid",
+                        "brief": "Valid on MTY_EVENT_HID."
+                    },
+                    {
                         "type": "",
                         "name": "",
                         "brief": ""
@@ -3535,6 +4056,11 @@
                         "type": "const char *",
                         "name": "reopenArg",
                         "brief": "Valid on MTY_EVENT_REOPEN, the argument supplied."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "webviewText",
+                        "brief": "Valid on MTY_EVENT_WEBVIEW_TEXT, text sent from the WebView's JavaScript enitronment."
                     },
                     {
                         "type": "uint32_t",
@@ -3587,75 +4113,51 @@
                 "brief": "Menu item on a tray's menu."
             },
             {
-                "name": "MTY_WindowDesc",
+                "name": "MTY_Size",
                 "members": [
                     {
-                        "type": "const char *",
-                        "name": "title",
-                        "brief": "The title of the window."
-                    },
-                    {
-                        "type": "MTY_Origin",
-                        "name": "origin",
-                        "brief": "The window's origin determining its `x` and `y` position."
-                    },
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API set on creation."
+                        "type": "uint32_t",
+                        "name": "w",
+                        "brief": "Width."
                     },
                     {
                         "type": "uint32_t",
-                        "name": "width",
-                        "brief": "Window width."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "height",
-                        "brief": "Window height."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "minWidth",
-                        "brief": "Minimum window width."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "minHeight",
-                        "brief": "Minimum window height."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "x",
-                        "brief": "The window's horizontal position per its `origin`."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "y",
-                        "brief": "The window's vertical position per its `origin`."
-                    },
-                    {
-                        "type": "float",
-                        "name": "maxHeight",
-                        "brief": "The maximum height of the window expressed as a percentage of of the screen height."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "fullscreen",
-                        "brief": "Window is created as a fullscreen window."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "hidden",
-                        "brief": "Window should be created hidden. If this is set it will not be activated when it is created."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "vsync",
-                        "brief": "MTY_WindowPresent should wait for monitor's next refresh cycle."
+                        "name": "h",
+                        "brief": "Height."
                     }
                 ],
-                "brief": "Window creation options."
+                "brief": "Size struct containing width and height."
+            },
+            {
+                "name": "MTY_Frame",
+                "members": [
+                    {
+                        "type": "MTY_WindowType",
+                        "name": "type",
+                        "brief": "Window type."
+                    },
+                    {
+                        "type": "MTY_Size",
+                        "name": "size",
+                        "brief": "Window client (content) size."
+                    },
+                    {
+                        "type": "char",
+                        "name": "screen[MTY_SCREEN_MAX]",
+                        "brief": "Screen identifier."
+                    },
+                    {
+                        "type": "int32_t",
+                        "name": "x",
+                        "brief": "Window horizontal offset from the left of `screen`."
+                    },
+                    {
+                        "type": "int32_t",
+                        "name": "y",
+                        "brief": "Window vertical offset from the top of `screen`."
+                    }
+                ],
+                "brief": "Window size and position."
             }
         ],
         "function_typedefs": [
@@ -3687,6 +4189,55 @@
                 "returns": "Return true to show the menu item as checked, false to show it as unchecked."
             },
             {
+                "name": "MTY_WMsgFunc",
+                "type": "intptr_t",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "The MTY_Window associated with the message."
+                    },
+                    {
+                        "type": "void *",
+                        "name": "hwnd",
+                        "brief": "`HWND hwnd` value passed as the first argument to the `WNDPROC` callback."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "msg",
+                        "brief": "`UINT uMsg` value passed as the second argument to the `WNDPROC` callback."
+                    },
+                    {
+                        "type": "intptr_t",
+                        "name": "wparam",
+                        "brief": "`WPARAM wParam` value passed as the third argument to the `WNDPROC` callback."
+                    },
+                    {
+                        "type": "uintptr_t",
+                        "name": "lparam",
+                        "brief": "`LPARAM lParam` value passed as the fourth argument to the `WNDPROC` callback."
+                    },
+                    {
+                        "type": "bool *",
+                        "name": "shouldReturn",
+                        "brief": "If set to true, no internal processing of this message will take place and the return value from this callback will be returned by the internal `WNDPROC` callback."
+                    },
+                    {
+                        "type": "void *",
+                        "name": "opaque",
+                        "brief": "Pointer set via MTY_AppCreate."
+                    }
+                ],
+                "brief": "Function called to add custom processing to window messages.",
+                "details": "This function is called before any internal processing, and if `shouldReturn` is set to true, no internal handling of the message will take place. This may affect internal state tracking for certain message types.",
+                "support": "Windows"
+            },
+            {
                 "name": "MTY_EventFunc",
                 "type": "void",
                 "args": [
@@ -3715,14 +4266,20 @@
                 "name": "MTY_WINDOW_MAX",
                 "value": "8",
                 "brief": "Maximum number of windows that can be created."
+            },
+            {
+                "name": "MTY_SCREEN_MAX",
+                "value": "32",
+                "brief": "Maximum size of a screen identifier."
             }
         ]
     },
     "Audio": {
-        "mbrief": "Simple audio playback.",
-        "mdetails": "This is a very minimal interface that assumes 2-channel, 16-bit signed PCM submitted by pushing to a queue.",
+        "mbrief": "Simple audio playback and resampling.",
+        "mdetails": "This is a very minimal interface that assumes 2-channel, 16-bit signed PCM submitted by pushing to a queue. This module also includes a straightforward resampler.",
         "contexts": [
-            "MTY_Audio"
+            "MTY_Audio",
+            "MTY_Resampler"
         ],
         "functions": [
             {
@@ -3743,6 +4300,21 @@
                         "type": "uint32_t",
                         "name": "maxBuffer",
                         "brief": "The maximum amount of audio in milliseconds that can be queued before audio begins getting dropped. The queue will flush to zero, then begin building back towards `minBuffer` again before playback resumes."
+                    },
+                    {
+                        "type": "uint8_t",
+                        "name": "channels",
+                        "brief": "Number of audio channels."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "deviceID",
+                        "brief": "Specify a specific audio device for playback, or NULL for the default device. Windows only."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "fallback",
+                        "brief": "If `deviceID` is not NULL, set to true to fallback to the default device, or false to cause this function to fail and return NULL. Windows only."
                     }
                 ],
                 "brief": "Create an MTY_Audio context for playback.",
@@ -3801,15 +4373,89 @@
                     {
                         "type": "const int16_t *",
                         "name": "frames",
-                        "brief": "Buffer containing 2-channel, 16-bit signed PCM audio frames. In this case, one audio frame is two samples, each sample being one channel."
+                        "brief": "Buffer containing 16-bit signed PCM audio frames. The number of audio channels is specified during MTY_AudioCreate. In the case of 2-channel PCM, one audio frame is two samples, each sample being one channel."
                     },
                     {
                         "type": "uint32_t",
                         "name": "count",
-                        "brief": "The number of frames contained in `frames`. The number of frames would be the size of `frames` in bytes divided by 4."
+                        "brief": "The number of frames contained in `frames`. The number of frames would be the size of `frames` in bytes divided by 2 * `channels` specified during MTY_AudioCreate."
                     }
                 ],
-                "brief": "Queue 16-bit signed PCM for playback.",
+                "brief": "Queue 16-bit signed PCM audio for playback.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_ResamplerCreate",
+                "type": "MTY_Resampler *",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Create and MTY_Resampler for sample rate conversion.",
+                "returns": "The returned MTY_Resampler must be destroyed with MTY_ResamplerDestroy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_ResamplerDestroy",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_Resampler **",
+                        "name": "resampler",
+                        "brief": "Passed by reference and set to NULL after being destroyed."
+                    }
+                ],
+                "brief": "Destroy an MTY_Resampler.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_Resample",
+                "type": "const int16_t *",
+                "args": [
+                    {
+                        "type": "MTY_Resampler *",
+                        "name": "ctx",
+                        "brief": "An MTY_Resampler."
+                    },
+                    {
+                        "type": "float",
+                        "name": "ratio",
+                        "brief": "The output sample rate divided by the input sample rate."
+                    },
+                    {
+                        "type": "const int16_t *",
+                        "name": "in",
+                        "brief": "Input buffer containing 2-channel, 16-bit signed PCM audio frames."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "inFrames",
+                        "brief": "The number of frames contained in `in`. The number of frames would be the size of `in` in bytes divided by 4."
+                    },
+                    {
+                        "type": "size_t *",
+                        "name": "outFrames",
+                        "brief": "Set to the number of frames in the returned buffer."
+                    }
+                ],
+                "brief": "Resample 2-channel, 16-bit signed PCM audio.",
+                "returns": "Output buffer containing the resampled audio. This pointer remains valid as long as `ctx` is not destroyed.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_ResamplerReset",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_Resampler *",
+                        "name": "ctx",
+                        "brief": "An MTY_Resampler."
+                    }
+                ],
+                "brief": "Reset all internal state as though the MTY_Resampler was just created.",
                 "support": "Windows macOS Android Linux Web"
             }
         ]
@@ -4246,14 +4892,43 @@
                         "brief": "Format string for the body of the message box."
                     },
                     {
+                        "type": "...)",
+                        "name": "MTY_FMT(2",
+                        "brief": ""
+                    },
+                    {
                         "type": "",
-                        "name": "...",
-                        "brief": "Variable arguments as specified by `fmt`."
+                        "name": "3",
+                        "brief": ""
                     }
                 ],
                 "brief": "Show a simple message box with a title and formatted string.",
                 "details": "Warning: Be careful with your format string, if it is incorrect this function will have undefined behavior.",
                 "support": "Windows macOS"
+            },
+            {
+                "name": "MTY_OpenFile",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "const char *",
+                        "name": "title",
+                        "brief": ""
+                    },
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": ""
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Creates a dialog box for opening files.",
+                "returns": "The selected file name allocated in thread local storage. Must not be freed.",
+                "support": "Windows macOS Android Linux Web"
             }
         ]
     },
@@ -4368,9 +5043,14 @@
                         "brief": "Format string to write."
                     },
                     {
+                        "type": "...)",
+                        "name": "MTY_FMT(2",
+                        "brief": ""
+                    },
+                    {
                         "type": "",
-                        "name": "...",
-                        "brief": "Variable arguments as specified by `fmt`."
+                        "name": "3",
+                        "brief": ""
                     }
                 ],
                 "brief": "Write formatted text to a file.",
@@ -4393,9 +5073,14 @@
                         "brief": "Format string to append."
                     },
                     {
+                        "type": "...)",
+                        "name": "MTY_FMT(2",
+                        "brief": ""
+                    },
+                    {
                         "type": "",
-                        "name": "...",
-                        "brief": "Variable arguments as specified by `fmt`."
+                        "name": "3",
+                        "brief": ""
                     }
                 ],
                 "brief": "Append formatted text to a file.",
@@ -4537,6 +5222,20 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_GetFileExtension",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "const char *",
+                        "name": "path",
+                        "brief": "Path to a file."
+                    }
+                ],
+                "brief": "Parse a path and extract the file extension.",
+                "returns": "This buffer is allocated in thread local storage and must not be freed.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_GetPathPrefix",
                 "type": "const char *",
                 "args": [
@@ -4660,6 +5359,11 @@
                 "name": "MTY_PATH_MAX",
                 "value": "1280",
                 "brief": "Maximum size of a full path used internally by libmatoya."
+            },
+            {
+                "name": "MTY_FILE_MAX",
+                "value": "0x40000000",
+                "brief": "Maximum size of a file that can be read by libmatoya."
             }
         ]
     },
@@ -4749,6 +5453,35 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_DecompressImageAsync",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "const void *",
+                        "name": "input",
+                        "brief": "The compressed image data."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "size",
+                        "brief": "The size in bytes of `input`."
+                    },
+                    {
+                        "type": "MTY_ImageFunc",
+                        "name": "func",
+                        "brief": "Function called after decompression is finished."
+                    },
+                    {
+                        "type": "void *",
+                        "name": "opaque",
+                        "brief": "Passed to `func` when it is called."
+                    }
+                ],
+                "brief": "Decompress an image asynchronously into RGBA.",
+                "details": "This function is synchronous and functionally equivalent to MTY_DecompressImage on all platforms except the Web.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_CropImage",
                 "type": "void *",
                 "args": [
@@ -4806,12 +5539,79 @@
                 "support": "Windows",
                 "returns": "The returned buffer is RGBA 8-bits per channel.\n\n The returned buffer must be destroyed with MTY_Free."
             }
+        ],
+        "function_typedefs": [
+            {
+                "name": "MTY_ImageFunc",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "void *",
+                        "name": "image",
+                        "brief": "The decompressed image on success, or NULL if there was an error."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "width",
+                        "brief": "The width of `image`."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "height",
+                        "brief": "The height of `image`."
+                    },
+                    {
+                        "type": "void *",
+                        "name": "opaque",
+                        "brief": "Pointer supplied to MTY_DecompressImageAsync."
+                    }
+                ],
+                "brief": "Function called after decompression is finished."
+            }
         ]
     },
     "JSON": {
         "mbrief": "JSON parsing and construction.",
         "contexts": [
             "MTY_JSON"
+        ],
+        "enums": [
+            {
+                "name": "MTY_JSONType",
+                "values": [
+                    {
+                        "name": "MTY_JSON_NULL",
+                        "value": "0",
+                        "brief": "JSON `null` type."
+                    },
+                    {
+                        "name": "MTY_JSON_BOOL",
+                        "value": "1",
+                        "brief": "JSON boolean."
+                    },
+                    {
+                        "name": "MTY_JSON_NUMBER",
+                        "value": "2",
+                        "brief": "JSON number (double)."
+                    },
+                    {
+                        "name": "MTY_JSON_STRING",
+                        "value": "3",
+                        "brief": "JSON string."
+                    },
+                    {
+                        "name": "MTY_JSON_ARRAY",
+                        "value": "4",
+                        "brief": "JSON array."
+                    },
+                    {
+                        "name": "MTY_JSON_OBJECT",
+                        "value": "5",
+                        "brief": "JSON object."
+                    }
+                ],
+                "brief": "JSON types."
+            }
         ],
         "functions": [
             {
@@ -4857,6 +5657,19 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_JSONGetType",
+                "type": "MTY_JSONType",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON item."
+                    }
+                ],
+                "brief": "Get the MTY_JSONType of an MTY_JSON item.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_JSONDestroy",
                 "type": "void",
                 "args": [
@@ -4899,11 +5712,248 @@
                     }
                 ],
                 "brief": "Serialize an MTY_JSON item and write it to a file.",
+                "details": "This function \"pretty prints\" the JSON, adding spaces, newlines, and tabs where appropriate.",
                 "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_JSONGetLength",
+                "name": "MTY_JSONNullCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Create a new MTY_JSON null item.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONBoolCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "bool",
+                        "name": "value",
+                        "brief": "The initialization value."
+                    }
+                ],
+                "brief": "Create a new MTY_JSON boolean.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONBool",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON boolean."
+                    },
+                    {
+                        "type": "bool *",
+                        "name": "value",
+                        "brief": "The bool value from `json`."
+                    }
+                ],
+                "brief": "Get the bool value from an MTY_JSON boolean.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_BOOL.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONNumberCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "double",
+                        "name": "value",
+                        "brief": "The initialization value."
+                    }
+                ],
+                "brief": "Create a new MTY_JSON number.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONIntCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "int32_t",
+                        "name": "value",
+                        "brief": "The initialization value."
+                    }
+                ],
+                "brief": "Create a new MTY_JSON number, internally represented as a 32-bit integer.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONNumber",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON number."
+                    },
+                    {
+                        "type": "double *",
+                        "name": "value",
+                        "brief": "The double value from `json`."
+                    }
+                ],
+                "brief": "Get the double value from an MTY_JSON number.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_NUMBER.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONInt8",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON number."
+                    },
+                    {
+                        "type": "int8_t *",
+                        "name": "value",
+                        "brief": "The int8_t value from `json`."
+                    }
+                ],
+                "brief": "Get the int8_t value from an MTY_JSON number.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_NUMBER.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONInt16",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON number."
+                    },
+                    {
+                        "type": "int16_t *",
+                        "name": "value",
+                        "brief": "The int16_t value from `json`."
+                    }
+                ],
+                "brief": "Get the int16_t value from an MTY_JSON number.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_NUMBER.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONInt32",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON number."
+                    },
+                    {
+                        "type": "int32_t *",
+                        "name": "value",
+                        "brief": "The int32_t value from `json`."
+                    }
+                ],
+                "brief": "Get the int32_t value from an MTY_JSON number.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_NUMBER.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONFloat",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON number."
+                    },
+                    {
+                        "type": "float *",
+                        "name": "value",
+                        "brief": "The float value from `json`."
+                    }
+                ],
+                "brief": "Get the float value from an MTY_JSON number.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_NUMBER.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONStringCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "const char *",
+                        "name": "value",
+                        "brief": "Initialization UTF-8 string."
+                    }
+                ],
+                "brief": "Create a new MTY_JSON string.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONString",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON string."
+                    },
+                    {
+                        "type": "char *",
+                        "name": "value",
+                        "brief": "Filled with the string value from `json`."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "size",
+                        "brief": "Size in bytes of `value`."
+                    }
+                ],
+                "brief": "Get the string value from an MTY_JSON string.",
+                "returns": "Returns true on success, false if the type of `json` is not MTY_JSON_STRING or the string value from `json` could not fit in `value`.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONStringPtr",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON string."
+                    }
+                ],
+                "brief": "Get the internal string pointer from an MTY_JSON string.",
+                "returns": "This reference is valid only as long as the `json` item is also valid.\n\n If `json` is not an MTY_JSON string, NULL is returned.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONArrayCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "uint32_t",
+                        "name": "len",
+                        "brief": "The number of elements allocated in the array."
+                    }
+                ],
+                "brief": "Create a new MTY_JSON array.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONArrayGetLength",
                 "type": "uint32_t",
                 "args": [
                     {
@@ -4912,171 +5962,7 @@
                         "brief": "An MTY_JSON item to query."
                     }
                 ],
-                "brief": "Get the number of items in an MTY_JSON item.",
-                "returns": "The length of a JSON array or the number of items in a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjCreate",
-                "type": "MTY_JSON *",
-                "args": [
-                    {
-                        "type": "",
-                        "name": "void",
-                        "brief": ""
-                    }
-                ],
-                "brief": "Create a new JSON object.",
-                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayCreate",
-                "type": "MTY_JSON *",
-                "args": [
-                    {
-                        "type": "",
-                        "name": "void",
-                        "brief": ""
-                    }
-                ],
-                "brief": "Create a new JSON array.",
-                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjKeyExists",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to check."
-                    }
-                ],
-                "brief": "Check if a key exists on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetKey",
-                "type": "const char *",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to lookup."
-                    }
-                ],
-                "brief": "Get a key on a JSON object by its index.",
-                "details": "This function can be used as a way to iterate through a JSON object by first calling MTY_JSONGetLength on the object, then looping through by index.",
-                "returns": "If the `index` exists, the object's key at that position is returned. This reference is valid only as long as the `json` item is also valid.\n\n If the `index` does not exist, NULL is returned.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjDeleteItem",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to delete."
-                    }
-                ],
-                "brief": "Delete an item from a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetItem",
-                "type": "const MTY_JSON *",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    }
-                ],
-                "brief": "Get an item from a JSON object.",
-                "returns": "If the `key` exists, the associated item is returned. This reference is valid only as long as the `json` item is also valid.\n\n If the `key` does not exist, NULL is returned.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetItem",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set."
-                    },
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "value",
-                        "brief": "Value associated with `key`."
-                    }
-                ],
-                "brief": "Set an item on a JSON object.",
-                "details": "This function will replace an existing key with the same name.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayIndexExists",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to check."
-                    }
-                ],
-                "brief": "Check if an item exists in a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayDeleteItem",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to delete."
-                    }
-                ],
-                "brief": "Delete an item from a JSON array.",
+                "brief": "Get the number of items in an MTY_JSON array.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -5094,13 +5980,13 @@
                         "brief": "Index to lookup."
                     }
                 ],
-                "brief": "Get an item from a JSON array.",
+                "brief": "Get an item from an MTY_JSON array.",
                 "returns": "If the `index` exists, the item at that index is returned. This reference is valid only as long as the `json` item is also valid.\n\n If the `index` does not exist, NULL is returned.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
                 "name": "MTY_JSONArraySetItem",
-                "type": "void",
+                "type": "bool",
                 "args": [
                     {
                         "type": "MTY_JSON *",
@@ -5110,682 +5996,98 @@
                     {
                         "type": "uint32_t",
                         "name": "index",
-                        "brief": "Index to set."
+                        "brief": "The array index where `value` will be stored."
                     },
                     {
-                        "type": "const MTY_JSON *",
+                        "type": "MTY_JSON *",
                         "name": "value",
-                        "brief": "Value set at `index`."
+                        "brief": "Item to set at `index`."
                     }
                 ],
-                "brief": "Set an item in a JSON array.",
+                "brief": "Set an item in an MTY_JSON array.",
+                "returns": "Returns true if `value` was set successfully, otherwise false.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_JSONArrayAppendItem",
-                "type": "void",
+                "name": "MTY_JSONObjCreate",
+                "type": "MTY_JSON *",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Create a new MTY_JSON object.",
+                "returns": "The returned MTY_JSON item should be destroyed with MTY_JSONDestroy if it remains the root item in the hierarchy.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONObjGetNextKey",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON object."
+                    },
+                    {
+                        "type": "uint64_t *",
+                        "name": "iter",
+                        "brief": "Iterator that keeps track of the position in the object. Set this to 0 before the fist call to this function."
+                    },
+                    {
+                        "type": "const char **",
+                        "name": "key",
+                        "brief": "Reference to the next key in the object."
+                    }
+                ],
+                "brief": "Iterate through all keys in an MTY_JSON object.",
+                "returns": "Returns true if there are more keys available, otherwise false.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONObjGetItem",
+                "type": "const MTY_JSON *",
+                "args": [
+                    {
+                        "type": "const MTY_JSON *",
+                        "name": "json",
+                        "brief": "An MTY_JSON object."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "key",
+                        "brief": "Key to lookup."
+                    }
+                ],
+                "brief": "Get an item from an MTY_JSON object.",
+                "returns": "If the `key` exists, the associated item is returned. This reference is valid only as long as the `json` item is also valid.\n\n If the `key` does not exist, NULL is returned.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_JSONObjSetItem",
+                "type": "bool",
                 "args": [
                     {
                         "type": "MTY_JSON *",
                         "name": "json",
-                        "brief": "An MTY_JSON array."
+                        "brief": "An MTY_JSON object."
                     },
                     {
-                        "type": "const MTY_JSON *",
+                        "type": "const char *",
+                        "name": "key",
+                        "brief": "Key to set."
+                    },
+                    {
+                        "type": "MTY_JSON *",
                         "name": "value",
-                        "brief": "Value to append."
+                        "brief": "Value associated with `key`."
                     }
                 ],
-                "brief": "Append an item to a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetString",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "char *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    },
-                    {
-                        "type": "size_t",
-                        "name": "size",
-                        "brief": "Size in bytes of `val`."
-                    }
-                ],
-                "brief": "Get a string value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetInt",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "int32_t *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get an int32_t value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetUInt",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "uint32_t *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get a uint32_t value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetInt8",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "int8_t *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get an int8_t value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetUInt8",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "uint8_t *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get a uint8_t value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetInt16",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "int16_t *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get a uint8_t value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetUInt16",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "uint16_t *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get a uint16_t value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetFloat",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "float *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get a float value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjGetBool",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to lookup."
-                    },
-                    {
-                        "type": "bool *",
-                        "name": "val",
-                        "brief": "Typed value associated with `key`."
-                    }
-                ],
-                "brief": "Get a bool value from a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjIsValNull",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to check."
-                    }
-                ],
-                "brief": "Check if a value is NULL on a JSON object.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetString",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "val",
-                        "brief": "Typed value to set for `key`."
-                    }
-                ],
-                "brief": "Set a string value on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetInt",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set."
-                    },
-                    {
-                        "type": "int32_t",
-                        "name": "val",
-                        "brief": "Typed value to set for `key`."
-                    }
-                ],
-                "brief": "Set an int32_t value on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetUInt",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "val",
-                        "brief": "Typed value to set for `key`."
-                    }
-                ],
-                "brief": "Set a uint32_t value on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetFloat",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set."
-                    },
-                    {
-                        "type": "float",
-                        "name": "val",
-                        "brief": "Typed value to set for `key`."
-                    }
-                ],
-                "brief": "Set a float value on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetBool",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "val",
-                        "brief": "Typed value to set for `key`."
-                    }
-                ],
-                "brief": "Set a bool value on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONObjSetNull",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON object."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "key",
-                        "brief": "Key to set to `null`."
-                    }
-                ],
-                "brief": "Set a NULL value on a JSON object.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayGetString",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to lookup."
-                    },
-                    {
-                        "type": "char *",
-                        "name": "val",
-                        "brief": "Typed value at `index`."
-                    },
-                    {
-                        "type": "size_t",
-                        "name": "size",
-                        "brief": "Size in bytes of `val`."
-                    }
-                ],
-                "brief": "Get a string value from a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayGetInt",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to lookup."
-                    },
-                    {
-                        "type": "int32_t *",
-                        "name": "val",
-                        "brief": "Typed value at `index`."
-                    }
-                ],
-                "brief": "Get an int32_t value from a JSON array.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayGetUInt",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to lookup."
-                    },
-                    {
-                        "type": "uint32_t *",
-                        "name": "val",
-                        "brief": "Typed value at `index`."
-                    }
-                ],
-                "brief": "Get a uint32_t value from a JSON array.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayGetFloat",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to lookup."
-                    },
-                    {
-                        "type": "float *",
-                        "name": "val",
-                        "brief": "Typed value at `index`."
-                    }
-                ],
-                "brief": "Get a float value from a JSON array.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayGetBool",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to lookup."
-                    },
-                    {
-                        "type": "bool *",
-                        "name": "val",
-                        "brief": "Typed value at `index`."
-                    }
-                ],
-                "brief": "Get a bool value from a JSON array.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArrayIsValNull",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to check."
-                    }
-                ],
-                "brief": "Check if a value is NULL in a JSON array.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArraySetString",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to set."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "val",
-                        "brief": "Value to set at `index`."
-                    }
-                ],
-                "brief": "Set a string value in a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArraySetInt",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to set."
-                    },
-                    {
-                        "type": "int32_t",
-                        "name": "val",
-                        "brief": "Value to set at `index`."
-                    }
-                ],
-                "brief": "Set an int32_t value in a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArraySetUInt",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to set."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "val",
-                        "brief": "Value to set at `index`."
-                    }
-                ],
-                "brief": "Set a uint32_t value in a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArraySetFloat",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to set."
-                    },
-                    {
-                        "type": "float",
-                        "name": "val",
-                        "brief": "Value to set at `index`."
-                    }
-                ],
-                "brief": "Set a float value in a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArraySetBool",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to set."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "val",
-                        "brief": "Value to set at `index`."
-                    }
-                ],
-                "brief": "Set a bool value in a JSON array.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_JSONArraySetNull",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_JSON *",
-                        "name": "json",
-                        "brief": "An MTY_JSON array."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "index",
-                        "brief": "Index to set to `null`."
-                    }
-                ],
-                "brief": "Set a NULL value in a JSON array.",
+                "brief": "Set an item in an MTY_JSON object.",
+                "details": "This function will replace an existing key with the same name.",
+                "returns": "Returns true if `value` was set successfully, otherwise false.",
                 "support": "Windows macOS Android Linux Web"
             }
         ]
@@ -5854,9 +6156,14 @@
                         "brief": "Format string."
                     },
                     {
+                        "type": "...)",
+                        "name": "MTY_FMT(2",
+                        "brief": ""
+                    },
+                    {
                         "type": "",
-                        "name": "...",
-                        "brief": "Variable arguments as specified by `fmt`."
+                        "name": "3",
+                        "brief": ""
                     }
                 ],
                 "brief": "Log a formatted string.",
@@ -5878,9 +6185,14 @@
                         "brief": "Format string."
                     },
                     {
+                        "type": "...)",
+                        "name": "MTY_FMT(2",
+                        "brief": ""
+                    },
+                    {
                         "type": "",
-                        "name": "...",
-                        "brief": "Variable arguments as specified by `fmt`."
+                        "name": "3",
+                        "brief": ""
                     }
                 ],
                 "brief": "Log a formatted string then abort.",
@@ -5912,6 +6224,24 @@
         "mbrief": "Memory allocation and manipulation.",
         "mdetails": "These functions are mostly thin wrappers around C standard library functions that have platform differences. Additionally, functions like MTY_Alloc wrap `calloc` but `abort()` on failure.",
         "functions": [
+            {
+                "name": "MTY_SecureZero",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "void *",
+                        "name": "mem",
+                        "brief": "Buffer to zero."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "size",
+                        "brief": "Size in bytes of `mem`."
+                    }
+                ],
+                "brief": "Guarantee memory is zeroed without compiler interference.",
+                "support": "Windows macOS Android Linux Web"
+            },
             {
                 "name": "MTY_Alloc",
                 "type": "void *",
@@ -5977,6 +6307,24 @@
                     }
                 ],
                 "brief": "Free aligned allocated memory.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_SecureFree",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "void *",
+                        "name": "mem",
+                        "brief": "Dynamically allocated memory."
+                    },
+                    {
+                        "type": "size_t",
+                        "name": "size",
+                        "brief": "Size in bytes of `mem`."
+                    }
+                ],
+                "brief": "Guarantee allocated memory is zeroed before it is freed.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -6091,14 +6439,44 @@
                         "brief": "Format string."
                     },
                     {
+                        "type": "...)",
+                        "name": "MTY_FMT(1",
+                        "brief": ""
+                    },
+                    {
                         "type": "",
-                        "name": "...",
-                        "brief": "Variable arguments as specified by `fmt`."
+                        "name": "2",
+                        "brief": ""
                     }
                 ],
                 "brief": "Dynamically format a string.",
                 "details": "For more information, see `snprintf` from the C standard library.\n\n Warning: Be careful with your format string, if it is incorrect this function will have undefined behavior.",
                 "returns": "This function can not return NULL. It will call `abort()` on failure.\n\n The returned buffer must be destroyed with MTY_Free.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_SprintfDL",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "const char *",
+                        "name": "fmt",
+                        "brief": "Format string."
+                    },
+                    {
+                        "type": "...)",
+                        "name": "MTY_FMT(1",
+                        "brief": ""
+                    },
+                    {
+                        "type": "",
+                        "name": "2",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Dynamically format a string and put the result in thread local storage.",
+                "details": "For more information, see `snprintf` from the C standard library.\n\n Warning: Be careful with your format string, if it is incorrect this function will have undefined behavior.",
+                "returns": "This function can not return NULL. It will call `abort()` on failure.\n\n This buffer is allocated in thread local storage and must not be freed.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -6119,6 +6497,26 @@
                 "brief": "Case insensitive string comparison.",
                 "details": "For more information, see `strcasecmp` from the C standard library.",
                 "returns": "If the strings match, returns 0, otherwise a non-zero value.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_Strcasestr",
+                "type": "char *",
+                "args": [
+                    {
+                        "type": "const char *",
+                        "name": "s0",
+                        "brief": "String to be scanned."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "s1",
+                        "brief": "String containing the sequence of characters to match."
+                    }
+                ],
+                "brief": "Case insensitive substring search.",
+                "details": "For more information, see `strcasestr` from the C standard library.",
+                "returns": "A pointer to the first occurrence in `s1` of the entire sequence of characters specified in `s0`, or NULL if the sequence is not present in `s0`.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -6214,6 +6612,20 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_WideToMultiDL",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "const wchar_t *",
+                        "name": "src",
+                        "brief": "Source wide character string."
+                    }
+                ],
+                "brief": "Thread local version of MTY_WideToMulti.",
+                "returns": "This buffer is allocated in thread local storage and must not be freed.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_MultiToWide",
                 "type": "bool",
                 "args": [
@@ -6249,6 +6661,20 @@
                 ],
                 "brief": "Dynamic version of MTY_MultiToWide.",
                 "returns": "The returned buffer must be destroyed with MTY_Free.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_MultiToWideDL",
+                "type": "const wchar_t *",
+                "args": [
+                    {
+                        "type": "const char *",
+                        "name": "src",
+                        "brief": "Source UTF-8 string."
+                    }
+                ],
+                "brief": "Thread local version of MTY_MultiToWide.",
+                "returns": "This buffer is allocated in thread local storage and must not be freed.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -7352,9 +7778,9 @@
                         "brief": "Time the thread will wait in milliseconds for completion."
                     },
                     {
-                        "type": "MTY_HttpAsyncFunc",
-                        "name": "func",
-                        "brief": "Function called on the thread after the response is received. May be NULL."
+                        "type": "bool",
+                        "name": "image",
+                        "brief": "Attempt to decompress an image response. If successful, the `size` argument supplied to MTY_HttpAsyncPoll will be set to `width | height << 16`."
                     }
                 ],
                 "brief": "Dispatch an HTTP request to the global HTTP thread pool.",
@@ -7401,61 +7827,6 @@
                 ],
                 "brief": "Free all resources associated with a thread in the global HTTP thread pool.",
                 "details": "This function also allows the thread index to be reused.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_WebSocketListen",
-                "type": "MTY_WebSocket *",
-                "args": [
-                    {
-                        "type": "const char *",
-                        "name": "ip",
-                        "brief": "Local IP address to bind to."
-                    },
-                    {
-                        "type": "uint16_t",
-                        "name": "port",
-                        "brief": "Local port to bind to."
-                    }
-                ],
-                "brief": "Listen for incoming WebSocket connections.",
-                "details": "WebSocket servers currently do not support secure connections.",
-                "returns": "On failure, NULL is returned. Call MTY_GetLog for details.\n\n The returned MTY_WebSocket must be destroyed with MTY_WebSocketDestroy.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_WebSocketAccept",
-                "type": "MTY_WebSocket *",
-                "args": [
-                    {
-                        "type": "MTY_WebSocket *",
-                        "name": "ctx",
-                        "brief": "An MTY_WebSocket."
-                    },
-                    {
-                        "type": "const char * const *",
-                        "name": "origins",
-                        "brief": "An array of strings determining the allowed client origins to accept connections from. May be NULL to ignore this behavior."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "numOrigins",
-                        "brief": "The number of elements in `origins`, or 0 if `origins` is NULL."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "secureOrigin",
-                        "brief": "Only accept origins that begin with `https://`."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "timeout",
-                        "brief": "Time to wait in milliseconds for a new connection before returning NULL."
-                    }
-                ],
-                "brief": "Accept a new WebSocket connection.",
-                "details": "WebSocket servers currently do not support secure connections.",
-                "returns": "On timeout, NULL is returned.\n\n The returned MTY_WebSocket must be destroyed with MTY_WebSocketDestroy.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -7578,36 +7949,16 @@
                 "support": "Windows macOS Android Linux Web"
             }
         ],
-        "function_typedefs": [
-            {
-                "name": "MTY_HttpAsyncFunc",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "uint16_t",
-                        "name": "code",
-                        "brief": "The HTTP response status code."
-                    },
-                    {
-                        "type": "void **",
-                        "name": "body",
-                        "brief": "A reference to the response. This value may be mutated by this function."
-                    },
-                    {
-                        "type": "size_t *",
-                        "name": "size",
-                        "brief": "A reference to the response size. This value may be mutated by this function."
-                    }
-                ],
-                "brief": "Function that is executed on a thread after an HTTP response is received.",
-                "details": "If set, this callback allows you to intercept and modify an HTTP response before it is returned via MTY_HttpAsyncPoll. The advantage is that this function is executed on a thread so it can be parallelized."
-            }
-        ],
         "defines": [
             {
                 "name": "MTY_URL_MAX",
                 "value": "1024",
                 "brief": "Maximum size of a URL used internally by libmatoya."
+            },
+            {
+                "name": "MTY_RES_MAX",
+                "value": "0x40000000",
+                "brief": "Maximum size of an HTTP response that can be read by libmatoya."
             }
         ]
     },
@@ -7924,7 +8275,7 @@
                     {
                         "type": "size_t *",
                         "name": "size",
-                        "brief": "Set to the size of the data available in `buffer`."
+                        "brief": "Set to the size of the data available in `buffer`. May be NULL."
                     }
                 ],
                 "brief": "Lock and retrieve the next available output buffer from the queue.",
@@ -7991,7 +8342,7 @@
                     {
                         "type": "size_t",
                         "name": "size",
-                        "brief": "Size in bytes of `opaque`."
+                        "brief": "Size in bytes of `opaque`. This value is returned by MTY_QueuePopPtr."
                     }
                 ],
                 "brief": "Push a pointer allocated by the caller to a queue.",
@@ -8020,7 +8371,7 @@
                     {
                         "type": "size_t *",
                         "name": "size",
-                        "brief": "Set to the `size` passed to MTY_QueuePushPtr."
+                        "brief": "Set to the `size` passed to MTY_QueuePushPtr. May be NULL."
                     }
                 ],
                 "brief": "Pop a pointer allocated by the caller from a queue.",
@@ -8199,7 +8550,7 @@
                     {
                         "name": "MTY_OS_LINUX",
                         "value": "0x08000000",
-                        "brief": "Generic Linux."
+                        "brief": "Linux with X11 windowing system."
                     },
                     {
                         "name": "MTY_OS_WEB",
@@ -8269,6 +8620,20 @@
                 "support": "Windows macOS Android Linux"
             },
             {
+                "name": "MTY_GetSOExtension",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Get the platform's shared object file extension.",
+                "returns": "This buffer is allocated in thread local storage and must not be freed.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_GetHostname",
                 "type": "const char *",
                 "args": [
@@ -8306,7 +8671,7 @@
                     }
                 ],
                 "brief": "Get the current platform.",
-                "returns": "An MTY_OS value bitwise OR'd with the OS's major and minor version numbers. The major version has a mask of `0xFF00` and the minor has a mask of `0xFF`. On Android, only a single version number is reported, the API level, in the position of the minor number.",
+                "returns": "An MTY_OS value bitwise OR'd with the OS's major and minor version numbers. The major version has a mask of `0xFF00` and the minor has a mask of `0xFF`. On Android, only a single version number is reported, the API level, in the position of the major number.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -8330,7 +8695,7 @@
                     {
                         "type": "uint32_t",
                         "name": "platform",
-                        "brief": "Platform integer returned by MTY_GetPlatform or MTY_GetPlatformNoWeb."
+                        "brief": "Platform integer returned by MTY_GetPlatform or MTY_GetPlatformNoWeb. Bytes in the platform integer may be masked out to omit components of the string, i.e. a mask of 0xFFFF will create a string only with the version and not the OS, and a mask of 0xFF000000 will create a string only with the OS."
                     }
                 ],
                 "brief": "Turn a platform integer into a readable string.",
@@ -8366,6 +8731,20 @@
                     }
                 ],
                 "brief": "Get the full path to the current process including the executable name.",
+                "returns": "This buffer is allocated in thread local storage and must not be freed.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_GetProcessDir",
+                "type": "const char *",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Get the full base directory path to the current process executable.",
                 "returns": "This buffer is allocated in thread local storage and must not be freed.",
                 "support": "Windows macOS Android Linux Web"
             },
@@ -8829,7 +9208,7 @@
             },
             {
                 "name": "MTY_TimeDiff",
-                "type": "float",
+                "type": "double",
                 "args": [
                     {
                         "type": "MTY_Time",
@@ -8857,6 +9236,25 @@
                     }
                 ],
                 "brief": "Suspend the current thread.",
+                "support": "Windows macOS Android Linux"
+            },
+            {
+                "name": "MTY_PreciseSleep",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "double",
+                        "name": "timeout",
+                        "brief": "The total number of milliseconds to sleep."
+                    },
+                    {
+                        "type": "double",
+                        "name": "spin",
+                        "brief": "When less than `spin` milliseconds remain in the sleep, fall into a spinlock."
+                    }
+                ],
+                "brief": "Suspend the current thread with high precision.",
+                "details": "This function uses a spinlock at the end of the sleep to get closer to the requested `timeout`. Depending on the value of `spin`, it can consume much more of the CPU than MTY_Sleep.",
                 "support": "Windows macOS Android Linux"
             },
             {

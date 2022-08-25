@@ -1,4 +1,4 @@
-Get an item from a JSON array.  
+Get an item from an `MTY_JSON` array.  
 
 ```C  
 const MTY_JSON *MTY_JSONArrayGetItem(

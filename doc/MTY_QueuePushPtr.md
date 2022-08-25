@@ -18,7 +18,7 @@ Value you allocated and are responsible for freeing.
 ###  
 **`size` (`size_t`)**  
 
-Size in bytes of `opaque`.  
+Size in bytes of `opaque`. This value is returned by [`MTY_QueuePopPtr`](MTY_QueuePopPtr).  
 ###  
 ## Return value  
 **`bool`**  

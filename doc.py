@@ -669,6 +669,8 @@ def output_func(links, module, func, fptrs=False):
 			f.write('%s  \n' % func['returns'])
 		else:
 			b = func['brief']
+			b = b.replace('Create a', '').strip()
+			b = b.replace('Create an', '').strip()
 			b = b.replace('Get an', '').strip()
 			b = b.replace('Get a', '').strip()
 			b = b.replace('Get the', '').strip()

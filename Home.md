@@ -1,7 +1,7 @@
 | Module | Description |  
 | ------ | ----------- |  
 | [App](App) | Application, window, and input management. |  
-| [Audio](Audio) | Simple audio playback. |  
+| [Audio](Audio) | Simple audio playback and resampling. |  
 | [Crypto](Crypto) | Common cryptography tasks. |  
 | [Dialog](Dialog) | Stock dialog boxes provided by the OS. |  
 | [File](File) | Simple filesystem helpers. |  

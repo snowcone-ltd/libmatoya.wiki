@@ -38,14 +38,21 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_AppGetOrientation](MTY_AppGetOrientation) | Get the device's orientation. |  
 | [MTY_AppSetOrientation](MTY_AppSetOrientation) | Set the devices orientation. |  
 | [MTY_AppRumbleController](MTY_AppRumbleController) | Set the rumble state on a controller. |  
+| [MTY_AppGetControllerDeviceName](MTY_AppGetControllerDeviceName) | Get the device name of a controller. |  
+| [MTY_AppGetControllerType](MTY_AppGetControllerType) | Get the type of controller. |  
+| [MTY_AppEnableHIDEvents](MTY_AppEnableHIDEvents) | Enable or disable HID input reports from certain controllers. |  
+| [MTY_AppSubmitHIDReport](MTY_AppSubmitHIDReport) | Submit an HID output report to a controller. |  
 | [MTY_AppIsPenEnabled](MTY_AppIsPenEnabled) | Check if pen events are enabled. |  
 | [MTY_AppEnablePen](MTY_AppEnablePen) | Enable or disable pen events. |  
 | [MTY_AppGetInputMode](MTY_AppGetInputMode) | Get the app's current mobile input mode. |  
 | [MTY_AppSetInputMode](MTY_AppSetInputMode) | Set the app's current mobile input mode. |  
+| [MTY_AppSetWMsgFunc](MTY_AppSetWMsgFunc) | Set a custom window message handler for the app. |  
 | [MTY_WindowCreate](MTY_WindowCreate) | Create an [`MTY_Window`](App#basic-typedefs), the primary interactive view of an application. |  
 | [MTY_WindowDestroy](MTY_WindowDestroy) | Destroy an [`MTY_Window`](App#basic-typedefs). |  
-| [MTY_WindowGetSize](MTY_WindowGetSize) | Get a window's width and height. |  
-| [MTY_WindowGetPosition](MTY_WindowGetPosition) | Get the `x` and `y` coordinates of the window's top left corner. |  
+| [MTY_WindowGetSize](MTY_WindowGetSize) | Get a window's current client area width and height. |  
+| [MTY_WindowGetFrame](MTY_WindowGetFrame) | Get a window's normalized size and position. |  
+| [MTY_WindowSetFrame](MTY_WindowSetFrame) | Set a window's size and position. |  
+| [MTY_WindowSetMinSize](MTY_WindowSetMinSize) | Set a window's minimum size. |  
 | [MTY_WindowGetScreenSize](MTY_WindowGetScreenSize) | Get the width and height of the screen where the window currently resides. |  
 | [MTY_WindowGetScreenScale](MTY_WindowGetScreenScale) | Get the scaling factor of the screen where the window currently resides. |  
 | [MTY_WindowSetTitle](MTY_WindowSetTitle) | Set the window's title. |  
@@ -63,11 +70,20 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_WindowDrawUI](MTY_WindowDrawUI) | Wrapped [`MTY_RendererDrawUI`](MTY_RendererDrawUI) for the window. |  
 | [MTY_WindowHasUITexture](MTY_WindowHasUITexture) | Wraped [`MTY_RendererHasUITexture`](MTY_RendererHasUITexture) for the window. |  
 | [MTY_WindowSetUITexture](MTY_WindowSetUITexture) | Wrapped [`MTY_RendererSetUITexture`](MTY_RendererSetUITexture) for the window. |  
-| [MTY_WindowMakeCurrent](MTY_WindowMakeCurrent) | Make the window's context current or not current on the calling thread. |  
 | [MTY_WindowPresent](MTY_WindowPresent) | Present all pending draw operations. |  
 | [MTY_WindowGetGFX](MTY_WindowGetGFX) | Get the current graphics API in use by the window. |  
 | [MTY_WindowSetGFX](MTY_WindowSetGFX) | Set the window's graphics API. |  
 | [MTY_WindowGetContextState](MTY_WindowGetContextState) | Get the graphics context's current state. |  
+| [MTY_WindowGetNative](MTY_WindowGetNative) | Get the OS's native window. |  
+| [MTY_WindowSetWebView](MTY_WindowSetWebView) | Set a WebView overlaying a native window. |  
+| [MTY_WindowRemoveWebView](MTY_WindowRemoveWebView) | Remove the WebView from a window. |  
+| [MTY_WebViewExists](MTY_WebViewExists) | Check if a WebView exists on a window. |  
+| [MTY_WebViewShow](MTY_WebViewShow) | Show or hide the WebView. |  
+| [MTY_WebViewIsVisible](MTY_WebViewIsVisible) | Check if the WebView is visible. |  
+| [MTY_WebViewSendText](MTY_WebViewSendText) | Send text to the WebView's JavaScript environment. |  
+| [MTY_WebViewReload](MTY_WebViewReload) | Reload the WebView. |  
+| [MTY_WebViewSetInputPassthrough](MTY_WebViewSetInputPassthrough) | Enable or disable input passthrough from the WebView. |  
+| [MTY_MakeDefaultFrame](MTY_MakeDefaultFrame) | Fill an [`MTY_Frame`](MTY_Frame) taking the current display settings into account. |  
 | [MTY_HotkeyToString](MTY_HotkeyToString) | Get the string representation of a key combination. |  
 | [MTY_SetAppID](MTY_SetAppID) | Set the app's `id`. |  
 | [MTY_PrintEvent](MTY_PrintEvent) | Print an [`MTY_Event`](MTY_Event) to `stdout`. |  
@@ -82,10 +98,12 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_DropEvent](MTY_DropEvent) | File drop event. |  
 | [MTY_Axis](MTY_Axis) | Controller axis. |  
 | [MTY_ControllerEvent](MTY_ControllerEvent) | Controller state event. |  
+| [MTY_HIDEvent](MTY_HIDEvent) | HID input report from certain controllers. |  
 | [MTY_PenEvent](MTY_PenEvent) | Pen event. |  
 | [MTY_Event](MTY_Event) | App event encapsulating all event types. |  
 | [MTY_MenuItem](MTY_MenuItem) | Menu item on a tray's menu. |  
-| [MTY_WindowDesc](MTY_WindowDesc) | Window creation options. |  
+| [MTY_Size](MTY_Size) | Size `struct` containing width and height. |  
+| [MTY_Frame](MTY_Frame) | Window size and position. |  
 ### Enumerations  
 | Name | Brief |  
 | ---- | ----- |  
@@ -100,14 +118,16 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_DetachState](MTY_DetachState) | Window keyboard/mouse detach states. |  
 | [MTY_Orientation](MTY_Orientation) | Mobile device orientations. |  
 | [MTY_Scope](MTY_Scope) | Scope of an operation. |  
-| [MTY_Origin](MTY_Origin) | Origin point for window positioning. |  
 | [MTY_InputMode](MTY_InputMode) | Mobile input modes. |  
 | [MTY_ContextState](MTY_ContextState) | State of a window's graphics context. |  
+| [MTY_WindowType](MTY_WindowType) | Window modes and behaviors. |  
+| [MTY_WebViewFlag](MTY_WebViewFlag) | WebView flags set during creation. |  
 ### Function Typedefs  
 | Name | Brief |  
 | ---- | ----- |  
 | [MTY_AppFunc](MTY_AppFunc) | Function called once per message cycle. |  
 | [MTY_MenuItemCheckedFunc](MTY_MenuItemCheckedFunc) | Function called to test if a tray menu item should be checked. |  
+| [MTY_WMsgFunc](MTY_WMsgFunc) | Function called to add custom processing to window messages. |  
 | [MTY_EventFunc](MTY_EventFunc) | Function called for each event sent to the app. |  
 ### Basic Typedefs  
 | Name | Type |  
@@ -117,3 +137,4 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | Name | Value | Details |  
 | ---- | ----- | ------- |  
 | `MTY_WINDOW_MAX` | `8` | Maximum number of windows that can be created. |  
+| `MTY_SCREEN_MAX` | `32` | Maximum size of a screen identifier. |  

@@ -1,7 +1,7 @@
 Get the difference between two [`MTY_Time`](Time#basic-typedefs) stamps in milliseconds.  
 
 ```C  
-float MTY_TimeDiff(
+double MTY_TimeDiff(
     MTY_Time begin,
     MTY_Time end
 );
@@ -16,7 +16,7 @@ The beginning time stamp.
 The ending time stamp.  
 ###  
 ## Return value  
-**`float`**  
+**`double`**  
 
 This value can be negative if `begin > end`.  
 ## Platform support  

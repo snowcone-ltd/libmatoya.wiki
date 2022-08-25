@@ -1,5 +1,7 @@
 Set the window's graphics API.  
 
+This function should be called on the thread that is doing the rendering.  
+
 ```C  
 bool MTY_WindowSetGFX(
     MTY_App *  app,
