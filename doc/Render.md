@@ -12,6 +12,7 @@ Currently there are only two operations: drawing a quad (rectangle) intended for
 | [MTY_RendererCreate](MTY_RendererCreate) | Create an `MTY_Renderer` capable of executing drawing commands. |  
 | [MTY_RendererDestroy](MTY_RendererDestroy) | Destroy an `MTY_Renderer`. |  
 | [MTY_RendererDrawQuad](MTY_RendererDrawQuad) | Draw a quad with a raw image and [`MTY_RenderDesc`](MTY_RenderDesc). |  
+| [MTY_RendererClear](MTY_RendererClear) | Clear an [`MTY_Surface`](Generic-Objects) to a solid color. |  
 | [MTY_RendererDrawUI](MTY_RendererDrawUI) | Draw a UI with [`MTY_DrawData`](MTY_DrawData). |  
 | [MTY_RendererSetUITexture](MTY_RendererSetUITexture) | Set an RGBA texture image for use in [`MTY_DrawData`](MTY_DrawData). |  
 | [MTY_RendererHasUITexture](MTY_RendererHasUITexture) | Check if a texture with `id` has been set. |  

@@ -10,6 +10,7 @@ typedef struct {
     float           levels[2];
     bool            fullRangeYUV;
     bool            multiplyYUV;
+    uint8_t         layer;
     uint32_t        imageWidth;
     uint32_t        imageHeight;
     uint32_t        cropWidth;
@@ -52,6 +53,10 @@ Use the full 0-255 color range for YUV formats.
 **`multiplyYUV` (`bool`)**  
 
 Properly normalize 10-bit YUV formats if not already done.  
+###  
+**`layer` (`uint8_t`)**  
+
+If drawing multiple layers of quads between present, `layer` determines the order in the blending hierarchy.  
 ###  
 **`imageWidth` (`uint32_t`)**  
 

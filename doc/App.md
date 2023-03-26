@@ -24,7 +24,7 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_AppGetRelativeMouse](MTY_AppGetRelativeMouse) | Check if relative mouse mode is set. |  
 | [MTY_AppSetRelativeMouse](MTY_AppSetRelativeMouse) | Set relative mouse mode on or off. |  
 | [MTY_AppSetPNGCursor](MTY_AppSetPNGCursor) | Set the app's cursor to a PNG image. |  
-| [MTY_AppUseDefaultCursor](MTY_AppUseDefaultCursor) | Temporarily use the system's default cursor. |  
+| [MTY_AppSetCursor](MTY_AppSetCursor) | Use a cursor predefined by the OS. |  
 | [MTY_AppShowCursor](MTY_AppShowCursor) | Show or hide the cursor. |  
 | [MTY_AppCanWarpCursor](MTY_AppCanWarpCursor) | Check if the app is able to warp the cursor. |  
 | [MTY_AppIsKeyboardGrabbed](MTY_AppIsKeyboardGrabbed) | Check if the keyboard is currently grabbed. |  
@@ -63,10 +63,8 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_WindowIsFullscreen](MTY_WindowIsFullscreen) | Check if the window is in fullscreen mode. |  
 | [MTY_WindowSetFullscreen](MTY_WindowSetFullscreen) | Put a window into or out of fullscreen mode. |  
 | [MTY_WindowWarpCursor](MTY_WindowWarpCursor) | Move the cursor to a specified location within a window. |  
-| [MTY_WindowGetDevice](MTY_WindowGetDevice) | Get the window's rendering device. |  
-| [MTY_WindowGetContext](MTY_WindowGetContext) | Get the window's rendering context. |  
-| [MTY_WindowGetSurface](MTY_WindowGetSurface) | Get the window's drawing surface. |  
 | [MTY_WindowDrawQuad](MTY_WindowDrawQuad) | Wrapped [`MTY_RendererDrawQuad`](MTY_RendererDrawQuad) for the window. |  
+| [MTY_WindowClear](MTY_WindowClear) | Wrapped [`MTY_RendererClear`](MTY_RendererClear) for the window. |  
 | [MTY_WindowDrawUI](MTY_WindowDrawUI) | Wrapped [`MTY_RendererDrawUI`](MTY_RendererDrawUI) for the window. |  
 | [MTY_WindowHasUITexture](MTY_WindowHasUITexture) | Wraped [`MTY_RendererHasUITexture`](MTY_RendererHasUITexture) for the window. |  
 | [MTY_WindowSetUITexture](MTY_WindowSetUITexture) | Wrapped [`MTY_RendererSetUITexture`](MTY_RendererSetUITexture) for the window. |  
@@ -77,12 +75,14 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_WindowGetNative](MTY_WindowGetNative) | Get the OS's native window. |  
 | [MTY_WindowSetWebView](MTY_WindowSetWebView) | Set a WebView overlaying a native window. |  
 | [MTY_WindowRemoveWebView](MTY_WindowRemoveWebView) | Remove the WebView from a window. |  
+| [MTY_WebViewNavigate](MTY_WebViewNavigate) | Navigate the WebView to a given URL or HTML string. |  
 | [MTY_WebViewExists](MTY_WebViewExists) | Check if a WebView exists on a window. |  
 | [MTY_WebViewShow](MTY_WebViewShow) | Show or hide the WebView. |  
 | [MTY_WebViewIsVisible](MTY_WebViewIsVisible) | Check if the WebView is visible. |  
 | [MTY_WebViewSendText](MTY_WebViewSendText) | Send text to the WebView's JavaScript environment. |  
 | [MTY_WebViewReload](MTY_WebViewReload) | Reload the WebView. |  
 | [MTY_WebViewSetInputPassthrough](MTY_WebViewSetInputPassthrough) | Enable or disable input passthrough from the WebView. |  
+| [MTY_WebViewIsSteam](MTY_WebViewIsSteam) | Check if `libmatoya` is using the Steam API for its WebView implementation. |  
 | [MTY_MakeDefaultFrame](MTY_MakeDefaultFrame) | Fill an [`MTY_Frame`](MTY_Frame) taking the current display settings into account. |  
 | [MTY_HotkeyToString](MTY_HotkeyToString) | Get the string representation of a key combination. |  
 | [MTY_SetAppID](MTY_SetAppID) | Set the app's `id`. |  
@@ -121,7 +121,7 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_InputMode](MTY_InputMode) | Mobile input modes. |  
 | [MTY_ContextState](MTY_ContextState) | State of a window's graphics context. |  
 | [MTY_WindowType](MTY_WindowType) | Window modes and behaviors. |  
-| [MTY_WebViewFlag](MTY_WebViewFlag) | WebView flags set during creation. |  
+| [MTY_Cursor](MTY_Cursor) | Predefined cursors set via [`MTY_AppSetCursor`](MTY_AppSetCursor). |  
 ### Function Typedefs  
 | Name | Brief |  
 | ---- | ----- |  

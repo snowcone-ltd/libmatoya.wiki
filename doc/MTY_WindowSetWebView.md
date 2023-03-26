@@ -4,11 +4,10 @@ This will essentially overlay an entire web browser over the native window. To c
 
 ```C  
 bool MTY_WindowSetWebView(
-    MTY_App *       app,
-    MTY_Window      window,
-    const char *    dir,
-    const char *    source,
-    MTY_WebViewFlag flags
+    MTY_App *    app,
+    MTY_Window   window,
+    const char * dir,
+    bool         debug
 );
 ```  
 ## Parameters  
@@ -22,15 +21,11 @@ An [`MTY_Window`](App#basic-typedefs).
 ###  
 **`dir` (`const char *`)**  
 
-Path to where temporary files related to the WebView will be stored. Windows only.  
+Path to where temporary files related to the WebView will be stored (Windows only). If [`MTY_WebViewIsSteam`](MTY_WebViewIsSteam) returns `true`, `dir` will be interpreted as the directory where the Steam API shared object resides (i.e. `libsteam_api.so`).  
 ###  
-**`source` (`const char *`)**  
+**`debug` (`bool`)**  
 
-Source content to be loaded by the WebView. This argument can either be a URL or direct HTML depending on the value of `flags`.  
-###  
-**`flags` ([`MTY_WebViewFlag`](MTY_WebViewFlag))**  
-
-Flags specifying various WebView behaviors.  
+Set to `true` to enable debugging tools.  
 ###  
 ## Return value  
 **`bool`**  

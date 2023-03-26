@@ -1,24 +1,22 @@
-Get the window's drawing surface.  
+Use a cursor predefined by the OS.  
+
+The cursor set via this function will take precedence over any set with [`MTY_AppSetPNGCursor`](MTY_AppSetPNGCursor).  
 
 ```C  
-MTY_Surface *MTY_WindowGetSurface(
-    MTY_App *  app,
-    MTY_Window window
+void MTY_AppSetCursor(
+    MTY_App *  ctx,
+    MTY_Cursor cursor
 );
 ```  
 ## Parameters  
-**`app` (`MTY_App *`)**  
+**`ctx` (`MTY_App *`)**  
 
 The `MTY_App`.  
 ###  
-**`window` ([`MTY_Window`](App#basic-typedefs))**  
+**`cursor` ([`MTY_Cursor`](MTY_Cursor))**  
 
-An [`MTY_Window`](App#basic-typedefs).  
+The predefined cursor. Set [`MTY_CURSOR_NONE`](MTY_Cursor) to revert the effects of this function.  
 ###  
-## Return value  
-**[`MTY_Surface *`](Generic-Objects)**  
-
-See [Generic Objects](Generic-Objects).  
 ## Platform support  
 <img alt="Windows" src="https://user-images.githubusercontent.com/328897/112064361-3562db80-8b39-11eb-8fe9-df54341ea976.png" />&nbsp;&nbsp; <img alt="macOS" src="https://user-images.githubusercontent.com/328897/112064362-3562db80-8b39-11eb-859a-69bf5ad3f704.png" />&nbsp;&nbsp; <img alt="Android" src="https://user-images.githubusercontent.com/328897/112064358-34ca4500-8b39-11eb-8459-bd827e13a100.png" />&nbsp;&nbsp; <img alt="Linux" src="https://user-images.githubusercontent.com/328897/112064357-34ca4500-8b39-11eb-93d6-20221f3b1bdf.png" />&nbsp;&nbsp; <img alt="Web" src="https://user-images.githubusercontent.com/328897/112064359-34ca4500-8b39-11eb-93f8-575813e10b01.png" />&nbsp;&nbsp;  
 ## See also  

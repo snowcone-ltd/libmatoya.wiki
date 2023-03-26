@@ -2,9 +2,10 @@ Key event.
 
 ```C  
 typedef struct {
-    MTY_Key key;
-    MTY_Mod mod;
-    bool    pressed;
+    MTY_Key  key;
+    MTY_Mod  mod;
+    uint32_t vkey;
+    bool     pressed;
 } MTY_KeyEvent;
 ```  
 ## Members  
@@ -15,6 +16,10 @@ The key that has been pressed or released.
 **`mod` ([`MTY_Mod`](MTY_Mod))**  
 
 Modifiers in effect.  
+###  
+**`vkey` (`uint32_t`)**  
+
+The OS specific virtual code. Windows, macOS, and Linux only.  
 ###  
 **`pressed` (`bool`)**  
 

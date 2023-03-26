@@ -3,6 +3,7 @@
 | [App](App) | Application, window, and input management. |  
 | [Audio](Audio) | Simple audio playback and resampling. |  
 | [Crypto](Crypto) | Common cryptography tasks. |  
+| [DTLS](DTLS) | DTLS protocol wrapper. |  
 | [Dialog](Dialog) | Stock dialog boxes provided by the OS. |  
 | [File](File) | Simple filesystem helpers. |  
 | [Image](Image) | Image compression and cropping. Program icons. |  
@@ -13,7 +14,6 @@
 | [Render](Render) | Common rendering tasks. |  
 | [Struct](Struct) | Simple data structures. |  
 | [System](System) | Functions related to the OS and current process. |  
-| [TLS](TLS) | TLS/DTLS protocol wrapper. |  
 | [Thread](Thread) | Thread creation and synchronization, atomics. |  
 | [Time](Time) | High precision time stamps. Sleep. |  
 | [Version](Version) | `libmatoya` version information. |  

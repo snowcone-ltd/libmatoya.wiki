@@ -284,6 +284,69 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_RendererClear",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_Renderer *",
+                        "name": "ctx",
+                        "brief": "An MTY_Renderer."
+                    },
+                    {
+                        "type": "MTY_GFX",
+                        "name": "api",
+                        "brief": "Graphics API used for this operation."
+                    },
+                    {
+                        "type": "MTY_Device *",
+                        "name": "device",
+                        "brief": "See Generic Objects."
+                    },
+                    {
+                        "type": "MTY_Context *",
+                        "name": "context",
+                        "brief": "See Generic Objects."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "width",
+                        "brief": "Width of the area within `dst` to clear."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "height",
+                        "brief": "Height of the area within `dst` to clear."
+                    },
+                    {
+                        "type": "float",
+                        "name": "r",
+                        "brief": "am r The red color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "float",
+                        "name": "g",
+                        "brief": "The green color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "float",
+                        "name": "b",
+                        "brief": "The blue color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "float",
+                        "name": "a",
+                        "brief": "ram a The alpha color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "MTY_Surface *",
+                        "name": "dst",
+                        "brief": "The surface to be cleared. See Generic Objects."
+                    }
+                ],
+                "brief": "Clear an MTY_Surface to a solid color.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_RendererDrawUI",
                 "type": "bool",
                 "args": [
@@ -526,6 +589,11 @@
                         "type": "bool",
                         "name": "multiplyYUV",
                         "brief": "Properly normalize 10-bit YUV formats if not already done."
+                    },
+                    {
+                        "type": "uint8_t",
+                        "name": "layer",
+                        "brief": "If drawing multiple layers of quads between present, `layer` determines the order in the blending hierarchy."
                     },
                     {
                         "type": "uint32_t",
@@ -2012,20 +2080,30 @@
                 "brief": "Window modes and behaviors."
             },
             {
-                "name": "MTY_WebViewFlag",
+                "name": "MTY_Cursor",
                 "values": [
                     {
-                        "name": "MTY_WEBVIEW_FLAG_URL",
-                        "value": "0x1",
-                        "brief": "The `source` argument to MTY_WindowSetWebView will be treated as a URL, otherwise `source` will be loaded directly as HTML."
+                        "name": "MTY_CURSOR_NONE",
+                        "value": "0",
+                        "brief": "Revert the effects of MTY_AppSetCursor."
                     },
                     {
-                        "name": "MTY_WEBVIEW_FLAG_DEBUG",
-                        "value": "0x2",
-                        "brief": "Debugging tools enabled."
+                        "name": "MTY_CURSOR_ARROW",
+                        "value": "1",
+                        "brief": "Standard arrow cursor."
+                    },
+                    {
+                        "name": "MTY_CURSOR_HAND",
+                        "value": "2",
+                        "brief": "Hand cursor."
+                    },
+                    {
+                        "name": "MTY_CURSOR_IBEAM",
+                        "value": "3",
+                        "brief": "I-beam cursor."
                     }
                 ],
-                "brief": "WebView flags set during creation."
+                "brief": "Predefined cursors set via MTY_AppSetCursor."
             }
         ],
         "functions": [
@@ -2378,7 +2456,7 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_AppUseDefaultCursor",
+                "name": "MTY_AppSetCursor",
                 "type": "void",
                 "args": [
                     {
@@ -2387,12 +2465,13 @@
                         "brief": "The MTY_App."
                     },
                     {
-                        "type": "bool",
-                        "name": "useDefault",
-                        "brief": "Set true to use the system's default cursor, false to allow other cursors."
+                        "type": "MTY_Cursor",
+                        "name": "cursor",
+                        "brief": "The predefined cursor. Set MTY_CURSOR_NONE to revert the effects of this function."
                     }
                 ],
-                "brief": "Temporarily use the system's default cursor.",
+                "brief": "Use a cursor predefined by the OS.",
+                "details": "The cursor set via this function will take precedence over any set with MTY_AppSetPNGCursor.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3162,63 +3241,6 @@
                 "support": "Windows macOS Linux"
             },
             {
-                "name": "MTY_WindowGetDevice",
-                "type": "MTY_Device *",
-                "args": [
-                    {
-                        "type": "MTY_App *",
-                        "name": "app",
-                        "brief": "The MTY_App."
-                    },
-                    {
-                        "type": "MTY_Window",
-                        "name": "window",
-                        "brief": "An MTY_Window."
-                    }
-                ],
-                "brief": "Get the window's rendering device.",
-                "returns": "See Generic Objects.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_WindowGetContext",
-                "type": "MTY_Context *",
-                "args": [
-                    {
-                        "type": "MTY_App *",
-                        "name": "app",
-                        "brief": "The MTY_App."
-                    },
-                    {
-                        "type": "MTY_Window",
-                        "name": "window",
-                        "brief": "An MTY_Window."
-                    }
-                ],
-                "brief": "Get the window's rendering context.",
-                "returns": "See Generic Objects.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_WindowGetSurface",
-                "type": "MTY_Surface *",
-                "args": [
-                    {
-                        "type": "MTY_App *",
-                        "name": "app",
-                        "brief": "The MTY_App."
-                    },
-                    {
-                        "type": "MTY_Window",
-                        "name": "window",
-                        "brief": "An MTY_Window."
-                    }
-                ],
-                "brief": "Get the window's drawing surface.",
-                "returns": "See Generic Objects.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
                 "name": "MTY_WindowDrawQuad",
                 "type": "void",
                 "args": [
@@ -3244,6 +3266,44 @@
                     }
                 ],
                 "brief": "Wrapped MTY_RendererDrawQuad for the window.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WindowClear",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    },
+                    {
+                        "type": "float",
+                        "name": "r",
+                        "brief": "am r The red color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "float",
+                        "name": "g",
+                        "brief": "The green color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "float",
+                        "name": "b",
+                        "brief": "The blue color channel value between 0 and 1."
+                    },
+                    {
+                        "type": "float",
+                        "name": "a",
+                        "brief": "ram a The alpha color channel value between 0 and 1."
+                    }
+                ],
+                "brief": "Wrapped MTY_RendererClear for the window.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3452,17 +3512,12 @@
                     {
                         "type": "const char *",
                         "name": "dir",
-                        "brief": "Path to where temporary files related to the WebView will be stored. Windows only."
+                        "brief": "Path to where temporary files related to the WebView will be stored (Windows only). If MTY_WebViewIsSteam returns true, `dir` will be interpreted as the directory where the Steam API shared object resides (i.e. `libsteam_api.so`)."
                     },
                     {
-                        "type": "const char *",
-                        "name": "source",
-                        "brief": "Source content to be loaded by the WebView. This argument can either be a URL or direct HTML depending on the value of `flags`."
-                    },
-                    {
-                        "type": "MTY_WebViewFlag",
-                        "name": "flags",
-                        "brief": "Flags specifying various WebView behaviors."
+                        "type": "bool",
+                        "name": "debug",
+                        "brief": "Set to true to enable debugging tools."
                     }
                 ],
                 "brief": "Set a WebView overlaying a native window.",
@@ -3486,6 +3541,34 @@
                     }
                 ],
                 "brief": "Remove the WebView from a window.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WebViewNavigate",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "app",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "MTY_Window",
+                        "name": "window",
+                        "brief": "An MTY_Window."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "source",
+                        "brief": "Source content to be loaded by the WebView. This argument can either be a URL or direct HTML depending on the value of `url`."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "url",
+                        "brief": "If true, `source` will be treated as a URL, else `source` will be loaded directly as HTML."
+                    }
+                ],
+                "brief": "Navigate the WebView to a given URL or HTML string.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3613,6 +3696,19 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_WebViewIsSteam",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Check if libmatoya is using the Steam API for its WebView implementation.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_MakeDefaultFrame",
                 "type": "MTY_Frame",
                 "args": [
@@ -3731,6 +3827,11 @@
                         "type": "MTY_Mod",
                         "name": "mod",
                         "brief": "Modifiers in effect."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "vkey",
+                        "brief": "The OS specific virtual code. Windows, macOS, and Linux only."
                     },
                     {
                         "type": "bool",
@@ -8878,32 +8979,13 @@
             }
         ]
     },
-    "TLS": {
-        "mbrief": "TLS/DTLS protocol wrapper.",
-        "mdetails": "This module performs no IO and acts as a TLS engine that requires you to feed it input and in turn will output data suitable for sending over a network.",
-        "msupport": "Windows macOS Android Linux",
+    "DTLS": {
+        "mbrief": "DTLS protocol wrapper.",
+        "mdetails": "This module performs no IO and acts as a DTLS engine that requires you to feed it input and in turn will output data suitable for sending over a network.",
+        "msupport": "Windows Linux",
         "contexts": [
             "MTY_Cert",
-            "MTY_TLS"
-        ],
-        "enums": [
-            {
-                "name": "MTY_TLSProtocol",
-                "values": [
-                    {
-                        "name": "MTY_TLS_PROTOCOL_TLS",
-                        "value": "0",
-                        "brief": "TLS 1.2."
-                    },
-                    {
-                        "name": "MTY_TLS_PROTOCOL_DTLS",
-                        "value": "1",
-                        "brief": "DTLS 1.0 or 1.2, depending on the platform."
-                    }
-                ],
-                "brief": "TLS protocols.",
-                "details": "Currently TLS 1.2 is supported on all platforms, but DTLS 1.2 is only available on Windows 10 and Linux. DTLS is unsupported on Android and limited to 1.0 on macOS."
-            }
+            "MTY_DTLS"
         ],
         "functions": [
             {
@@ -8959,23 +9041,13 @@
                 "support": "Windows Linux"
             },
             {
-                "name": "MTY_TLSCreate",
-                "type": "MTY_TLS *",
+                "name": "MTY_DTLSCreate",
+                "type": "MTY_DTLS *",
                 "args": [
-                    {
-                        "type": "MTY_TLSProtocol",
-                        "name": "proto",
-                        "brief": "TLS protocol, currently a choice between stream oriented TLS and datagram oriented DTLS."
-                    },
                     {
                         "type": "MTY_Cert *",
                         "name": "cert",
-                        "brief": "An MTY_Cert to set during the client handshake. May be NULL for no client cert."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "host",
-                        "brief": "The peer's hostname. This is an important security feature and must be set for TLS. For DTLS, it may be NULL."
+                        "brief": "An MTY_Cert to set during the handshake. May be NULL for no client cert."
                     },
                     {
                         "type": "const char *",
@@ -8985,40 +9057,39 @@
                     {
                         "type": "uint32_t",
                         "name": "mtu",
-                        "brief": "Specify the UDP maximum transmission unit for DTLS. Ignored for TLS."
+                        "brief": "Specify the UDP maximum transmission unit."
                     }
                 ],
-                "brief": "Create an MTY_TLS context for secure data transfer.",
-                "details": "Currently this interface only supports the client end of the TLS protocol.",
-                "returns": "On failure, NULL is returned. Call MTY_GetLog for details.\n\n The returned MTY_TLS context must be destroyed with MTY_TLSDestroy.",
-                "support": "Windows macOS Android Linux"
+                "brief": "Create an MTY_DTLS context for secure data transfer.",
+                "returns": "On failure, NULL is returned. Call MTY_GetLog for details.\n\n The returned MTY_DTLS context must be destroyed with MTY_DTLSDestroy.",
+                "support": "Windows Linux"
             },
             {
-                "name": "MTY_TLSDestroy",
+                "name": "MTY_DTLSDestroy",
                 "type": "void",
                 "args": [
                     {
-                        "type": "MTY_TLS **",
-                        "name": "tls",
+                        "type": "MTY_DTLS **",
+                        "name": "dtls",
                         "brief": "Passed by reference and set to NULL after being destroyed."
                     }
                 ],
-                "brief": "Destroy an MTY_TLS context.",
-                "support": "Windows macOS Android Linux"
+                "brief": "Destroy an MTY_DTLS context.",
+                "support": "Windows Linux"
             },
             {
-                "name": "MTY_TLSHandshake",
+                "name": "MTY_DTLSHandshake",
                 "type": "MTY_Async",
                 "args": [
                     {
-                        "type": "MTY_TLS *",
+                        "type": "MTY_DTLS *",
                         "name": "ctx",
-                        "brief": "An MTY_TLS context."
+                        "brief": "An MTY_DTLS context."
                     },
                     {
                         "type": "const void *",
                         "name": "buf",
-                        "brief": "Input buffer with a TLS message received from the host. May be NULL on the first call to this function to generate the Client Hello."
+                        "brief": "Input buffer with a DTLS message received from the host. May be NULL on the first call to this function to generate the Client Hello."
                     },
                     {
                         "type": "size_t",
@@ -9026,7 +9097,7 @@
                         "brief": "Size in bytes of `buf`."
                     },
                     {
-                        "type": "MTY_TLSWriteFunc",
+                        "type": "MTY_DTLSWriteFunc",
                         "name": "writeFunc",
                         "brief": "Function called when output data is ready to be sent to the host."
                     },
@@ -9036,19 +9107,19 @@
                         "brief": "Passed to `writeFunc` when it is called."
                     }
                 ],
-                "brief": "Perform the next step in the TLS handshake.",
-                "details": "This function should be called in a loop, feeding in TLS messages received from the host and sending output data to the host via `writeFunc`.",
+                "brief": "Perform the next step in the DTLS handshake.",
+                "details": "This function should be called in a loop, feeding in DTLS messages received from the host and sending output data to the host via `writeFunc`.",
                 "returns": "MTY_ASYNC_OK means the handshake has completed successfully.\n\n MTY_ASYNC_CONTINUE means the handshake needs more data to complete.\n\n MTY_ASYNC_ERROR means an error has occurred. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux"
+                "support": "Windows Linux"
             },
             {
-                "name": "MTY_TLSEncrypt",
+                "name": "MTY_DTLSEncrypt",
                 "type": "bool",
                 "args": [
                     {
-                        "type": "MTY_TLS *",
+                        "type": "MTY_DTLS *",
                         "name": "ctx",
-                        "brief": "An MTY_TLS context."
+                        "brief": "An MTY_DTLS context."
                     },
                     {
                         "type": "const void *",
@@ -9063,7 +9134,7 @@
                     {
                         "type": "void *",
                         "name": "out",
-                        "brief": "Output encrypted TLS message."
+                        "brief": "Output encrypted DTLS message."
                     },
                     {
                         "type": "size_t",
@@ -9076,23 +9147,23 @@
                         "brief": "Set to the number of bytes written to `out`."
                     }
                 ],
-                "brief": "Encrypt data with the current TLS context.",
+                "brief": "Encrypt data with the current DTLS context.",
                 "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux"
+                "support": "Windows Linux"
             },
             {
-                "name": "MTY_TLSDecrypt",
+                "name": "MTY_DTLSDecrypt",
                 "type": "bool",
                 "args": [
                     {
-                        "type": "MTY_TLS *",
+                        "type": "MTY_DTLS *",
                         "name": "ctx",
-                        "brief": "An MTY_TLS context."
+                        "brief": "An MTY_DTLS context."
                     },
                     {
                         "type": "const void *",
                         "name": "in",
-                        "brief": "Input TLS message."
+                        "brief": "Input DTLS message."
                     },
                     {
                         "type": "size_t",
@@ -9115,12 +9186,12 @@
                         "brief": "Set to the number of bytes written to `out`."
                     }
                 ],
-                "brief": "Decrypt data with the current TLS context.",
+                "brief": "Decrypt data with the current DTLS context.",
                 "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux"
+                "support": "Windows Linux"
             },
             {
-                "name": "MTY_IsTLSHandshake",
+                "name": "MTY_IsDTLSHandshake",
                 "type": "bool",
                 "args": [
                     {
@@ -9134,11 +9205,11 @@
                         "brief": "Size in bytes of `buf`."
                     }
                 ],
-                "brief": "Check if a buffer is a TLS 1.2 or DTLS 1.2 handshake message.",
-                "support": "Windows macOS Android Linux"
+                "brief": "Check if a buffer is a DTLS 1.2 handshake message.",
+                "support": "Windows Linux"
             },
             {
-                "name": "MTY_IsTLSApplicationData",
+                "name": "MTY_IsDTLSApplicationData",
                 "type": "bool",
                 "args": [
                     {
@@ -9152,19 +9223,19 @@
                         "brief": "Size in bytes of `buf`."
                     }
                 ],
-                "brief": "Check if a buffer is a TLS 1.2 or DTLS 1.2 application data message.",
-                "support": "Windows macOS Android Linux"
+                "brief": "Check if a buffer is a DTLS 1.2 application data message.",
+                "support": "Windows Linux"
             }
         ],
         "function_typedefs": [
             {
-                "name": "MTY_TLSWriteFunc",
+                "name": "MTY_DTLSWriteFunc",
                 "type": "bool",
                 "args": [
                     {
                         "type": "const void *",
                         "name": "buf",
-                        "brief": "The outbound TLS message."
+                        "brief": "The outbound DTLS message."
                     },
                     {
                         "type": "size_t",
@@ -9174,11 +9245,11 @@
                     {
                         "type": "void *",
                         "name": "opaque",
-                        "brief": "Pointer set via MTY_TLSHandshake."
+                        "brief": "Pointer set via MTY_DTLSHandshake."
                     }
                 ],
-                "brief": "Function called when TLS handshake data is ready to be sent.",
-                "returns": "Return true on success, false on failure. Returning false will cause MTY_TLSHandshake to return MTY_ASYNC_ERROR."
+                "brief": "Function called when DTLS handshake data is ready to be sent.",
+                "returns": "Return true on success, false on failure. Returning false will cause MTY_DTLSHandshake to return MTY_ASYNC_ERROR."
             }
         ],
         "defines": [
