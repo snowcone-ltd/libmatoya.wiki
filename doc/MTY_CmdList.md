@@ -51,5 +51,5 @@ Total number of indices.
 Size of the `idx` buffer, used internally for deduping.  
 ###  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

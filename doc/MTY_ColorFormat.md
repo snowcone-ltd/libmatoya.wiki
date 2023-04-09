@@ -16,5 +16,5 @@ Raw image color formats.
 | `MTY_COLOR_FORMAT_3PLANES_16` | `11` | 3 consecutive planes of YUV, 16 bits per channel.  
 | `MTY_COLOR_FORMAT_MAX` | `12` | Maximum number of color formats.  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

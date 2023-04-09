@@ -21,5 +21,5 @@ Vertex texcoord.
 Element color.  
 ###  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

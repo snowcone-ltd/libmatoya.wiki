@@ -91,5 +91,5 @@ Desired aspect ratio of the image. The renderer will letterbox the image to main
 Multiplier applied to the dimensions of the image, producing an minimized or magnified image. This can be set to 0 if unnecessary.  
 ###  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

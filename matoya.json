@@ -1,13 +1,9 @@
 {
-    "Render": {
-        "mbrief": "Common rendering tasks.",
-        "mdetails": "Currently there are only two operations: drawing a quad (rectangle) intended for video frames from a player or emulator, and drawing a 2D command list intended for drawing user interfaces.\n\n Textures can be loaded via MTY_RendererSetUITexture and referenced in the MTY_DrawData struct for loading images in a UI.\n\n When creating an MTY_Window, the App module wraps an MTY_Renderer for you.",
+    "App": {
+        "mbrief": "Application, window, and input management.",
+        "mdetails": "Use these function to create a \"libmatoya app\", which handles window creation and input event handling via an MTY_EventFunc. This module wrangles many different dependencies under the hood responsible for input handling, graphics API context creation, window creation, and event loop processing.",
         "contexts": [
-            "MTY_Device",
-            "MTY_Context",
-            "MTY_Surface",
-            "MTY_Renderer",
-            "MTY_RenderState"
+            "MTY_App"
         ],
         "enums": [
             {
@@ -21,7 +17,7 @@
                     {
                         "name": "MTY_GFX_GL",
                         "value": "1",
-                        "brief": "OpenGL/GLES."
+                        "brief": "OpenGL/GLES. Linux, Android, and Web only."
                     },
                     {
                         "name": "MTY_GFX_VK",
@@ -29,28 +25,23 @@
                         "brief": "Vulkan. Not available on Apple OS's."
                     },
                     {
-                        "name": "MTY_GFX_D3D9",
-                        "value": "3",
-                        "brief": "Direct3D 9. Windows only."
-                    },
-                    {
                         "name": "MTY_GFX_D3D11",
-                        "value": "4",
+                        "value": "3",
                         "brief": "Direct3D 11. Windows only."
                     },
                     {
                         "name": "MTY_GFX_D3D12",
-                        "value": "5",
+                        "value": "4",
                         "brief": "Direct3D 12. Windows only."
                     },
                     {
                         "name": "MTY_GFX_METAL",
-                        "value": "6",
+                        "value": "5",
                         "brief": "Metal. Apple only."
                     },
                     {
                         "name": "MTY_GFX_MAX",
-                        "value": "7",
+                        "value": "6",
                         "brief": "Maximum number of 3D graphics APIs."
                     }
                 ],
@@ -208,647 +199,30 @@
                         "value": "2",
                         "brief": "Half width, half height UV."
                     }
-                ]
-            }
-        ],
-        "functions": [
-            {
-                "name": "MTY_RendererCreate",
-                "type": "MTY_Renderer *",
-                "args": [
-                    {
-                        "type": "",
-                        "name": "void",
-                        "brief": ""
-                    }
                 ],
-                "brief": "Create an MTY_Renderer capable of executing drawing commands.",
-                "returns": "On failure, NULL is returned. Call MTY_GetLog for details.\n\n The returned MTY_Renderer must be destroyed with MTY_RendererDestroy.",
-                "support": "Windows macOS Android Linux Web"
+                "brief": "Chroma subsampling for planar color formats."
             },
             {
-                "name": "MTY_RendererDestroy",
-                "type": "void",
-                "args": [
+                "name": "MTY_AppFlag",
+                "values": [
                     {
-                        "type": "MTY_Renderer **",
-                        "name": "renderer",
-                        "brief": "Passed by reference and set to NULL after being destroyed."
+                        "name": "MTY_APP_FLAG_HID_EVENTS",
+                        "value": "0x01",
+                        "brief": "If enabled, all controllers except XInput controllers will generate input report events."
+                    },
+                    {
+                        "name": "MTY_APP_FLAG_HID_KEYBOARD",
+                        "value": "0x02",
+                        "brief": "On macOS, use the IOKit HID library to make detecting key events more robust. Doing so will request highly privileged permissions for the calling application."
+                    },
+                    {
+                        "name": "MTY_APP_FLAG_ALT_FULLSCREEN",
+                        "value": "0x04",
+                        "brief": "On macOS, make fullscreen mode feel more like borderless windowed mode on Windows."
                     }
                 ],
-                "brief": "Destroy an MTY_Renderer.",
-                "support": "Windows macOS Android Linux Web"
+                "brief": "Alternative MTY_App behaviors."
             },
-            {
-                "name": "MTY_RendererDrawQuad",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "MTY_Renderer *",
-                        "name": "ctx",
-                        "brief": "An MTY_Renderer."
-                    },
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API used for this operation."
-                    },
-                    {
-                        "type": "MTY_Device *",
-                        "name": "device",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_Context *",
-                        "name": "context",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "const void *",
-                        "name": "image",
-                        "brief": "The raw image."
-                    },
-                    {
-                        "type": "const MTY_RenderDesc *",
-                        "name": "desc",
-                        "brief": "Description of the raw image and how it should be rendered."
-                    },
-                    {
-                        "type": "MTY_Surface *",
-                        "name": "dst",
-                        "brief": "The output drawing surface. See Generic Objects."
-                    }
-                ],
-                "brief": "Draw a quad with a raw image and MTY_RenderDesc.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_RendererClear",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_Renderer *",
-                        "name": "ctx",
-                        "brief": "An MTY_Renderer."
-                    },
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API used for this operation."
-                    },
-                    {
-                        "type": "MTY_Device *",
-                        "name": "device",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_Context *",
-                        "name": "context",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "width",
-                        "brief": "Width of the area within `dst` to clear."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "height",
-                        "brief": "Height of the area within `dst` to clear."
-                    },
-                    {
-                        "type": "float",
-                        "name": "r",
-                        "brief": "am r The red color channel value between 0 and 1."
-                    },
-                    {
-                        "type": "float",
-                        "name": "g",
-                        "brief": "The green color channel value between 0 and 1."
-                    },
-                    {
-                        "type": "float",
-                        "name": "b",
-                        "brief": "The blue color channel value between 0 and 1."
-                    },
-                    {
-                        "type": "float",
-                        "name": "a",
-                        "brief": "ram a The alpha color channel value between 0 and 1."
-                    },
-                    {
-                        "type": "MTY_Surface *",
-                        "name": "dst",
-                        "brief": "The surface to be cleared. See Generic Objects."
-                    }
-                ],
-                "brief": "Clear an MTY_Surface to a solid color.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_RendererDrawUI",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "MTY_Renderer *",
-                        "name": "ctx",
-                        "brief": "An MTY_Renderer."
-                    },
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API used for this operation."
-                    },
-                    {
-                        "type": "MTY_Device *",
-                        "name": "device",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_Context *",
-                        "name": "context",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "const MTY_DrawData *",
-                        "name": "dd",
-                        "brief": "The UI draw data containing a full frame of commands."
-                    },
-                    {
-                        "type": "MTY_Surface *",
-                        "name": "dst",
-                        "brief": "The output drawing surface. See Generic Objects."
-                    }
-                ],
-                "brief": "Draw a UI with MTY_DrawData.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_RendererSetUITexture",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "MTY_Renderer *",
-                        "name": "ctx",
-                        "brief": "An MTY_Renderer."
-                    },
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API used for this operation."
-                    },
-                    {
-                        "type": "MTY_Device *",
-                        "name": "device",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_Context *",
-                        "name": "context",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "id",
-                        "brief": "The desired `id` for the texture."
-                    },
-                    {
-                        "type": "const void *",
-                        "name": "rgba",
-                        "brief": "RGBA 8-bits per channel image."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "width",
-                        "brief": "Width of `rgba`."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "height",
-                        "brief": "Height of `rgba`."
-                    }
-                ],
-                "brief": "Set an RGBA texture image for use in MTY_DrawData.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_RendererHasUITexture",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "MTY_Renderer *",
-                        "name": "ctx",
-                        "brief": "An MTY_Renderer."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "id",
-                        "brief": "An `id` specified via MTY_RendererSetUITexture."
-                    }
-                ],
-                "brief": "Check if a texture with `id` has been set.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_GetAvailableGFX",
-                "type": "uint32_t",
-                "args": [
-                    {
-                        "type": "MTY_GFX *",
-                        "name": "apis",
-                        "brief": "Array to receive the list of available graphics APIs. This buffer should be MTY_GFX_MAX elements."
-                    }
-                ],
-                "brief": "Get a list of available graphics APIs on the current OS.",
-                "returns": "The number of graphics APIs set in `apis`.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_GetDefaultGFX",
-                "type": "MTY_GFX",
-                "args": [
-                    {
-                        "type": "",
-                        "name": "void",
-                        "brief": ""
-                    }
-                ],
-                "brief": "Get the default graphics API for the current OS.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_GetRenderState",
-                "type": "MTY_RenderState *",
-                "args": [
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API used for this operation."
-                    },
-                    {
-                        "type": "MTY_Device *",
-                        "name": "device",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_Context *",
-                        "name": "context",
-                        "brief": "See Generic Objects."
-                    }
-                ],
-                "brief": "Get the current rendering context state.",
-                "details": "This function can be used to snapshot the current context state before rendering with libmatoya.\n\n MTY_GFX_METAL is stateless and using MTY_RenderState has no effect.",
-                "returns": "On failure, NULL is returned. Call MTY_GetLog for details.\n\n The returned MTY_RenderState must be destroyed with MTY_FreeRenderState.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_SetRenderState",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_GFX",
-                        "name": "api",
-                        "brief": "Graphics API used for this operation."
-                    },
-                    {
-                        "type": "MTY_Device *",
-                        "name": "device",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_Context *",
-                        "name": "context",
-                        "brief": "See Generic Objects."
-                    },
-                    {
-                        "type": "MTY_RenderState *",
-                        "name": "state",
-                        "brief": "Renderer state acquired via MTY_GetRenderState."
-                    }
-                ],
-                "brief": "Restore a previously acquired MTY_RenderState.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_FreeRenderState",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_RenderState **",
-                        "name": "state",
-                        "brief": "Passed by reference and set to NULL after being destroyed."
-                    }
-                ],
-                "brief": "Free all resources associated with an MTY_RenderState.",
-                "support": "Windows macOS Android Linux Web"
-            }
-        ],
-        "structs": [
-            {
-                "name": "MTY_RenderDesc",
-                "members": [
-                    {
-                        "type": "MTY_ColorFormat",
-                        "name": "format",
-                        "brief": "The color format of a raw image."
-                    },
-                    {
-                        "type": "MTY_Rotation",
-                        "name": "rotation",
-                        "brief": "Rotation applied to the image."
-                    },
-                    {
-                        "type": "MTY_Chroma",
-                        "name": "chroma",
-                        "brief": "Color subsampling, chroma layout for planar YUV formats."
-                    },
-                    {
-                        "type": "MTY_Filter",
-                        "name": "filter",
-                        "brief": "Filter applied to the image."
-                    },
-                    {
-                        "type": "MTY_Effect",
-                        "name": "effects[2]",
-                        "brief": "Effects applied to the image."
-                    },
-                    {
-                        "type": "float",
-                        "name": "levels[2]",
-                        "brief": "Intensity of the applied `effects` between `0.0f` and `1.0f`."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "fullRangeYUV",
-                        "brief": "Use the full 0-255 color range for YUV formats."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "multiplyYUV",
-                        "brief": "Properly normalize 10-bit YUV formats if not already done."
-                    },
-                    {
-                        "type": "uint8_t",
-                        "name": "layer",
-                        "brief": "If drawing multiple layers of quads between present, `layer` determines the order in the blending hierarchy."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "imageWidth",
-                        "brief": "The width in pixels of the image."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "imageHeight",
-                        "brief": "The height in pixels of the image."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "cropWidth",
-                        "brief": "Desired crop width of the image from the top left corner."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "cropHeight",
-                        "brief": "Desired crop height of the image from the top left corner."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "viewWidth",
-                        "brief": "The width of the viewport."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "viewHeight",
-                        "brief": "The height of the viewport."
-                    },
-                    {
-                        "type": "float",
-                        "name": "aspectRatio",
-                        "brief": "Desired aspect ratio of the image. The renderer will letterbox the image to maintain the specified aspect ratio."
-                    },
-                    {
-                        "type": "float",
-                        "name": "scale",
-                        "brief": "Multiplier applied to the dimensions of the image, producing an minimized or magnified image. This can be set to 0 if unnecessary."
-                    }
-                ],
-                "brief": "Description of a render operation."
-            },
-            {
-                "name": "MTY_Point",
-                "members": [
-                    {
-                        "type": "float",
-                        "name": "x",
-                        "brief": "Horizontal position."
-                    },
-                    {
-                        "type": "float",
-                        "name": "y",
-                        "brief": "Vertical position"
-                    }
-                ],
-                "brief": "A point with an `x` and `y` coordinate."
-            },
-            {
-                "name": "MTY_Rect",
-                "members": [
-                    {
-                        "type": "float",
-                        "name": "left",
-                        "brief": "Left edge position."
-                    },
-                    {
-                        "type": "float",
-                        "name": "top",
-                        "brief": "Top edge position."
-                    },
-                    {
-                        "type": "float",
-                        "name": "right",
-                        "brief": "Right edge position."
-                    },
-                    {
-                        "type": "float",
-                        "name": "bottom",
-                        "brief": "Bottom edge position."
-                    }
-                ],
-                "brief": "A rectangle with `left`, `top`, `right`, and `bottom` coordinates."
-            },
-            {
-                "name": "MTY_Vtx",
-                "members": [
-                    {
-                        "type": "MTY_Point",
-                        "name": "pos",
-                        "brief": "Vertex position."
-                    },
-                    {
-                        "type": "MTY_Point",
-                        "name": "uv",
-                        "brief": "Vertex texcoord."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "col",
-                        "brief": "Element color."
-                    }
-                ],
-                "brief": "UI vertex."
-            },
-            {
-                "name": "MTY_Cmd",
-                "members": [
-                    {
-                        "type": "MTY_Rect",
-                        "name": "clip",
-                        "brief": "Clip rectangle."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "texture",
-                        "brief": "Texture reference."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "elemCount",
-                        "brief": "Number of indices."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "idxOffset",
-                        "brief": "Index buffer offset."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "vtxOffset",
-                        "brief": "Vertex buffer offset."
-                    }
-                ],
-                "brief": "UI draw command."
-            },
-            {
-                "name": "MTY_CmdList",
-                "members": [
-                    {
-                        "type": "MTY_Cmd *",
-                        "name": "cmd",
-                        "brief": "List of commands."
-                    },
-                    {
-                        "type": "MTY_Vtx *",
-                        "name": "vtx",
-                        "brief": "Vertex buffer data."
-                    },
-                    {
-                        "type": "uint16_t *",
-                        "name": "idx",
-                        "brief": "Index buffer data."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "cmdLength",
-                        "brief": "Number of commands."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "cmdMax",
-                        "brief": "Size of the `cmd` buffer, used internally for deduping."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "vtxLength",
-                        "brief": "Total number of vertices."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "vtxMax",
-                        "brief": "Size of the `vtx` buffer, used internally for deduping."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "idxLength",
-                        "brief": "Total number of indices."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "idxMax",
-                        "brief": "Size of the `idx` buffer, used internally for deduping."
-                    }
-                ],
-                "brief": "UI draw command list."
-            },
-            {
-                "name": "MTY_DrawData",
-                "members": [
-                    {
-                        "type": "MTY_Point",
-                        "name": "displaySize",
-                        "brief": "Size of the viewport."
-                    },
-                    {
-                        "type": "MTY_CmdList *",
-                        "name": "cmdList",
-                        "brief": "Command lists."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "cmdListLength",
-                        "brief": "Number of command lists."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "cmdListMax",
-                        "brief": "Size of `cmdList`, used internally for deduping."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "idxTotalLength",
-                        "brief": "Total number of indices in all command lists."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "vtxTotalLength",
-                        "brief": "Total number of vertices in all command lists."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "clear",
-                        "brief": "Surface should be cleared before drawing."
-                    }
-                ],
-                "brief": "UI draw data."
-            },
-            {
-                "name": "MTY_VkDeviceObjects",
-                "members": [
-                    {
-                        "type": "void *",
-                        "name": "device",
-                        "brief": "VkDevice"
-                    },
-                    {
-                        "type": "const void *",
-                        "name": "physicalDeviceMemoryProperties",
-                        "brief": "VkPhysicalDeviceMemoryProperties"
-                    }
-                ],
-                "brief": "Vulkan specific device handles."
-            }
-        ]
-    },
-    "App": {
-        "mbrief": "Application, window, and input management.",
-        "mdetails": "Use these function to create a \"libmatoya app\", which handles window creation and input event handling via an MTY_EventFunc. This module wrangles many different dependencies under the hood responsible for input handling, graphics API context creation, window creation, and event loop processing.",
-        "contexts": [
-            "MTY_App"
-        ],
-        "enums": [
             {
                 "name": "MTY_EventType",
                 "values": [
@@ -1545,6 +919,11 @@
                         "brief": "F12"
                     },
                     {
+                        "name": "MTY_KEY_NP_EQUAL",
+                        "value": "0x059",
+                        "brief": "Equal (numpad)"
+                    },
+                    {
                         "name": "MTY_KEY_LWIN",
                         "value": "0x15B",
                         "brief": "Left Windows (Meta/Super)"
@@ -1595,6 +974,26 @@
                         "brief": "F19"
                     },
                     {
+                        "name": "MTY_KEY_F20",
+                        "value": "0x06B",
+                        "brief": "F20"
+                    },
+                    {
+                        "name": "MTY_KEY_F21",
+                        "value": "0x06C",
+                        "brief": "F21"
+                    },
+                    {
+                        "name": "MTY_KEY_F22",
+                        "value": "0x06D",
+                        "brief": "F22"
+                    },
+                    {
+                        "name": "MTY_KEY_F23",
+                        "value": "0x06E",
+                        "brief": "F23"
+                    },
+                    {
                         "name": "MTY_KEY_MEDIA_SELECT",
                         "value": "0x16D",
                         "brief": "Media Select"
@@ -1602,12 +1001,17 @@
                     {
                         "name": "MTY_KEY_JP",
                         "value": "0x070",
-                        "brief": "Katakana / Hiragana"
+                        "brief": "Katakana/Hiragana"
                     },
                     {
                         "name": "MTY_KEY_RO",
                         "value": "0x073",
                         "brief": "Ro"
+                    },
+                    {
+                        "name": "MTY_KEY_F24",
+                        "value": "0x076",
+                        "brief": "F24"
                     },
                     {
                         "name": "MTY_KEY_HENKAN",
@@ -1784,13 +1188,18 @@
                         "brief": "Playstation 5 DualSense controller."
                     },
                     {
-                        "name": "MTY_CTYPE_XBOX",
+                        "name": "MTY_CTYPE_STADIA",
                         "value": "5",
+                        "brief": "Google Stadia controller."
+                    },
+                    {
+                        "name": "MTY_CTYPE_XBOX",
+                        "value": "6",
                         "brief": "Xbox Bluetooth controller."
                     },
                     {
                         "name": "MTY_CTYPE_XBOXW",
-                        "value": "6",
+                        "value": "7",
                         "brief": "Xbox wired controller."
                     }
                 ],
@@ -1869,6 +1278,11 @@
                         "name": "MTY_CBUTTON_TOUCHPAD",
                         "value": "13",
                         "brief": "Touchpad Button"
+                    },
+                    {
+                        "name": "MTY_CBUTTON_CAPTURE",
+                        "value": "14",
+                        "brief": "Capture Button (Stadia)"
                     },
                     {
                         "name": "MTY_CBUTTON_MAX",
@@ -2111,6 +1525,11 @@
                 "name": "MTY_AppCreate",
                 "type": "MTY_App *",
                 "args": [
+                    {
+                        "type": "MTY_AppFlag",
+                        "name": "flags",
+                        "brief": ""
+                    },
                     {
                         "type": "MTY_AppFunc",
                         "name": "appFunc",
@@ -2767,25 +2186,6 @@
                 "returns": "The type of controller on success, MTY_CTYPE_DEFAULT if the controller does not exist or the controller type is not available."
             },
             {
-                "name": "MTY_AppEnableHIDEvents",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "MTY_App *",
-                        "name": "ctx",
-                        "brief": "The MTY_App."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "enable",
-                        "brief": "Set true to enable HID input reports, false to disable them."
-                    }
-                ],
-                "brief": "Enable or disable HID input reports from certain controllers.",
-                "details": "If enabled, all controllers except XInput controllers will generate input report events.",
-                "support": "Windows macOS"
-            },
-            {
                 "name": "MTY_AppSubmitHIDReport",
                 "type": "void",
                 "args": [
@@ -3265,7 +2665,7 @@
                         "brief": "Description of the raw image and how it should be rendered. The `viewWidth` and `viewHeight` members of this structure are ignored."
                     }
                 ],
-                "brief": "Wrapped MTY_RendererDrawQuad for the window.",
+                "brief": "Draw a quad with a raw image and MTY_RenderDesc.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3303,7 +2703,7 @@
                         "brief": "ram a The alpha color channel value between 0 and 1."
                     }
                 ],
-                "brief": "Wrapped MTY_RendererClear for the window.",
+                "brief": "Clear the window surface to a solid color.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3326,7 +2726,7 @@
                         "brief": "The UI draw data containing a full frame."
                     }
                 ],
-                "brief": "Wrapped MTY_RendererDrawUI for the window.",
+                "brief": "Draw a UI with MTY_DrawData.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3349,7 +2749,7 @@
                         "brief": "An `id` specified via MTY_WindowSetUITexture."
                     }
                 ],
-                "brief": "Wraped MTY_RendererHasUITexture for the window.",
+                "brief": "Check if a texture with `id` has been set.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3387,7 +2787,7 @@
                         "brief": "Height of `rgba`."
                     }
                 ],
-                "brief": "Wrapped MTY_RendererSetUITexture for the window.",
+                "brief": "Set an RGBA texture image for use in MTY_DrawData.",
                 "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
                 "support": "Windows macOS Android Linux Web"
             },
@@ -3455,6 +2855,33 @@
                 "brief": "Set the window's graphics API.",
                 "details": "This function should be called on the thread that is doing the rendering.",
                 "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_GetAvailableGFX",
+                "type": "uint32_t",
+                "args": [
+                    {
+                        "type": "MTY_GFX *",
+                        "name": "apis",
+                        "brief": "Array to receive the list of available graphics APIs. This buffer should be MTY_GFX_MAX elements."
+                    }
+                ],
+                "brief": "Get a list of available graphics APIs on the current OS.",
+                "returns": "The number of graphics APIs set in `apis`.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_GetDefaultGFX",
+                "type": "MTY_GFX",
+                "args": [
+                    {
+                        "type": "",
+                        "name": "void",
+                        "brief": ""
+                    }
+                ],
+                "brief": "Get the default graphics API for the current OS.",
                 "support": "Windows macOS Android Linux Web"
             },
             {
@@ -3816,6 +3243,283 @@
         ],
         "structs": [
             {
+                "name": "MTY_RenderDesc",
+                "members": [
+                    {
+                        "type": "MTY_ColorFormat",
+                        "name": "format",
+                        "brief": "The color format of a raw image."
+                    },
+                    {
+                        "type": "MTY_Rotation",
+                        "name": "rotation",
+                        "brief": "Rotation applied to the image."
+                    },
+                    {
+                        "type": "MTY_Chroma",
+                        "name": "chroma",
+                        "brief": "Color subsampling, chroma layout for planar YUV formats."
+                    },
+                    {
+                        "type": "MTY_Filter",
+                        "name": "filter",
+                        "brief": "Filter applied to the image."
+                    },
+                    {
+                        "type": "MTY_Effect",
+                        "name": "effects[2]",
+                        "brief": "Effects applied to the image."
+                    },
+                    {
+                        "type": "float",
+                        "name": "levels[2]",
+                        "brief": "Intensity of the applied `effects` between `0.0f` and `1.0f`."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "fullRangeYUV",
+                        "brief": "Use the full 0-255 color range for YUV formats."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "multiplyYUV",
+                        "brief": "Properly normalize 10-bit YUV formats if not already done."
+                    },
+                    {
+                        "type": "uint8_t",
+                        "name": "layer",
+                        "brief": "If drawing multiple layers of quads between present, `layer` determines the order in the blending hierarchy."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "imageWidth",
+                        "brief": "The width in pixels of the image."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "imageHeight",
+                        "brief": "The height in pixels of the image."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "cropWidth",
+                        "brief": "Desired crop width of the image from the top left corner."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "cropHeight",
+                        "brief": "Desired crop height of the image from the top left corner."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "viewWidth",
+                        "brief": "The width of the viewport."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "viewHeight",
+                        "brief": "The height of the viewport."
+                    },
+                    {
+                        "type": "float",
+                        "name": "aspectRatio",
+                        "brief": "Desired aspect ratio of the image. The renderer will letterbox the image to maintain the specified aspect ratio."
+                    },
+                    {
+                        "type": "float",
+                        "name": "scale",
+                        "brief": "Multiplier applied to the dimensions of the image, producing an minimized or magnified image. This can be set to 0 if unnecessary."
+                    }
+                ],
+                "brief": "Description of a render operation."
+            },
+            {
+                "name": "MTY_Point",
+                "members": [
+                    {
+                        "type": "float",
+                        "name": "x",
+                        "brief": "Horizontal position."
+                    },
+                    {
+                        "type": "float",
+                        "name": "y",
+                        "brief": "Vertical position"
+                    }
+                ],
+                "brief": "A point with an `x` and `y` coordinate."
+            },
+            {
+                "name": "MTY_Rect",
+                "members": [
+                    {
+                        "type": "float",
+                        "name": "left",
+                        "brief": "Left edge position."
+                    },
+                    {
+                        "type": "float",
+                        "name": "top",
+                        "brief": "Top edge position."
+                    },
+                    {
+                        "type": "float",
+                        "name": "right",
+                        "brief": "Right edge position."
+                    },
+                    {
+                        "type": "float",
+                        "name": "bottom",
+                        "brief": "Bottom edge position."
+                    }
+                ],
+                "brief": "A rectangle with `left`, `top`, `right`, and `bottom` coordinates."
+            },
+            {
+                "name": "MTY_Vtx",
+                "members": [
+                    {
+                        "type": "MTY_Point",
+                        "name": "pos",
+                        "brief": "Vertex position."
+                    },
+                    {
+                        "type": "MTY_Point",
+                        "name": "uv",
+                        "brief": "Vertex texcoord."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "col",
+                        "brief": "Element color."
+                    }
+                ],
+                "brief": "UI vertex."
+            },
+            {
+                "name": "MTY_Cmd",
+                "members": [
+                    {
+                        "type": "MTY_Rect",
+                        "name": "clip",
+                        "brief": "Clip rectangle."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "texture",
+                        "brief": "Texture reference."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "elemCount",
+                        "brief": "Number of indices."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "idxOffset",
+                        "brief": "Index buffer offset."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "vtxOffset",
+                        "brief": "Vertex buffer offset."
+                    }
+                ],
+                "brief": "UI draw command."
+            },
+            {
+                "name": "MTY_CmdList",
+                "members": [
+                    {
+                        "type": "MTY_Cmd *",
+                        "name": "cmd",
+                        "brief": "List of commands."
+                    },
+                    {
+                        "type": "MTY_Vtx *",
+                        "name": "vtx",
+                        "brief": "Vertex buffer data."
+                    },
+                    {
+                        "type": "uint16_t *",
+                        "name": "idx",
+                        "brief": "Index buffer data."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "cmdLength",
+                        "brief": "Number of commands."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "cmdMax",
+                        "brief": "Size of the `cmd` buffer, used internally for deduping."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "vtxLength",
+                        "brief": "Total number of vertices."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "vtxMax",
+                        "brief": "Size of the `vtx` buffer, used internally for deduping."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "idxLength",
+                        "brief": "Total number of indices."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "idxMax",
+                        "brief": "Size of the `idx` buffer, used internally for deduping."
+                    }
+                ],
+                "brief": "UI draw command list."
+            },
+            {
+                "name": "MTY_DrawData",
+                "members": [
+                    {
+                        "type": "MTY_Point",
+                        "name": "displaySize",
+                        "brief": "Size of the viewport."
+                    },
+                    {
+                        "type": "MTY_CmdList *",
+                        "name": "cmdList",
+                        "brief": "Command lists."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "cmdListLength",
+                        "brief": "Number of command lists."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "cmdListMax",
+                        "brief": "Size of `cmdList`, used internally for deduping."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "idxTotalLength",
+                        "brief": "Total number of indices in all command lists."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "vtxTotalLength",
+                        "brief": "Total number of vertices in all command lists."
+                    },
+                    {
+                        "type": "bool",
+                        "name": "clear",
+                        "brief": "Surface should be cleared before drawing."
+                    }
+                ],
+                "brief": "UI draw data."
+            },
+            {
                 "name": "MTY_KeyEvent",
                 "members": [
                     {
@@ -4042,7 +3746,7 @@
                     }
                 ],
                 "brief": "HID input report from certain controllers.",
-                "details": "If enabled via MTY_AppEnableHIDEvents, all controllers except XInput controllers will generate input report events."
+                "details": "If enabled via MTY_APP_FLAG_HID_EVENTS, all controllers except XInput controllers will generate input report events."
             },
             {
                 "name": "MTY_PenEvent",

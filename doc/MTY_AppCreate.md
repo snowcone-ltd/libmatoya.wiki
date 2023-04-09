@@ -2,12 +2,17 @@ Create an `MTY_App` that handles input and window creation.
 
 ```C  
 MTY_App *MTY_AppCreate(
+    MTY_AppFlag   flags,
     MTY_AppFunc   appFunc,
     MTY_EventFunc eventFunc,
     void *        opaque
 );
 ```  
 ## Parameters  
+**`flags` ([`MTY_AppFlag`](MTY_AppFlag))**  
+
+  
+###  
 **`appFunc` ([`MTY_AppFunc`](MTY_AppFunc))**  
 
 Function called once per message cycle.  

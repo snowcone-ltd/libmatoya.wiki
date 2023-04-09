@@ -26,5 +26,5 @@ Right edge position.
 Bottom edge position.  
 ###  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

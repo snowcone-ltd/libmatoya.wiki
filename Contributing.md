@@ -9,18 +9,18 @@
         - [`/src/unix/apple/macosx`](/chrisd1100/libmatoya/blob/master/src/unix/apple/macosx)
         - [`/src/unix/apple/iphoneos`](/chrisd1100/libmatoya/blob/master/src/unix/apple/iphoneos)
     - [`/src/unix/linux`](/chrisd1100/libmatoya/blob/master/src/unix/linux)
-        - [`/src/unix/linux/generic`](/chrisd1100/libmatoya/blob/master/src/unix/linux/generic)
+        - [`/src/unix/linux/x11`](/chrisd1100/libmatoya/blob/master/src/unix/linux/x11)
         - [`/src/unix/linux/android`](/chrisd1100/libmatoya/blob/master/src/unix/linux/android)
 
 ### Principals
 
 - There are two types of functions: `utility` and `method`. `method` functions essentially mimic the semantics of a `class` in an object oriented language:
     - There is always a constructor called `MTY_ObjectCreate` that returns a pointer to the new object.
-    - There is always a destructor called `MTY_ObjectDestroy` that takes the object by reference, disposes of everything it can associated with the object, calls `MTY_Free` on the object isself, and sets it to `NULL`.
+    - There is always a destructor called `MTY_ObjectDestroy` that takes the object by reference, disposes of everything it can associated with the object, calls `MTY_Free` on the object itself, and sets it to `NULL`.
     - Methods appear as `MTY_ObjectXXX`, the method name in this case being `XXX`. Methods take the object as their first argument labeled `ctx`.
 
 ### Module and Function Ordering
-- Modules in `matoya.h` are ordered first by dependence, second alphabetically. For instance, module `App` depends on module `Render`, so even though `App` comes first alphabetically, `Render` appears first in the header.
+- Modules in `matoya.h` are ordered first by dependence, second alphabetically.
 - `method` functions are always grouped together, with the constructor and destructor appearing first in the group.
 - There is no strict function ordering rule beyond this, however functions that will likely be called together or should be called in succession should be ordered as such.
 - Public function implementations should be ordered in the same order they appear in the header, and with the same parameter names. There is no rule for static or private symbols.

@@ -9,8 +9,9 @@ Controller types.
 | `MTY_CTYPE_SWITCH` | `2` | Nintendo Switch controller.  
 | `MTY_CTYPE_PS4` | `3` | Playstation 4 DualShock controller.  
 | `MTY_CTYPE_PS5` | `4` | Playstation 5 DualSense controller.  
-| `MTY_CTYPE_XBOX` | `5` | Xbox Bluetooth controller.  
-| `MTY_CTYPE_XBOXW` | `6` | Xbox wired controller.  
+| `MTY_CTYPE_STADIA` | `5` | Google Stadia controller.  
+| `MTY_CTYPE_XBOX` | `6` | Xbox Bluetooth controller.  
+| `MTY_CTYPE_XBOXW` | `7` | Xbox wired controller.  
 ## See also  
 [Module: App](App)  
 

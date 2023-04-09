@@ -40,7 +40,6 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_AppRumbleController](MTY_AppRumbleController) | Set the rumble state on a controller. |  
 | [MTY_AppGetControllerDeviceName](MTY_AppGetControllerDeviceName) | Get the device name of a controller. |  
 | [MTY_AppGetControllerType](MTY_AppGetControllerType) | Get the type of controller. |  
-| [MTY_AppEnableHIDEvents](MTY_AppEnableHIDEvents) | Enable or disable HID input reports from certain controllers. |  
 | [MTY_AppSubmitHIDReport](MTY_AppSubmitHIDReport) | Submit an HID output report to a controller. |  
 | [MTY_AppIsPenEnabled](MTY_AppIsPenEnabled) | Check if pen events are enabled. |  
 | [MTY_AppEnablePen](MTY_AppEnablePen) | Enable or disable pen events. |  
@@ -63,14 +62,16 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_WindowIsFullscreen](MTY_WindowIsFullscreen) | Check if the window is in fullscreen mode. |  
 | [MTY_WindowSetFullscreen](MTY_WindowSetFullscreen) | Put a window into or out of fullscreen mode. |  
 | [MTY_WindowWarpCursor](MTY_WindowWarpCursor) | Move the cursor to a specified location within a window. |  
-| [MTY_WindowDrawQuad](MTY_WindowDrawQuad) | Wrapped [`MTY_RendererDrawQuad`](MTY_RendererDrawQuad) for the window. |  
-| [MTY_WindowClear](MTY_WindowClear) | Wrapped [`MTY_RendererClear`](MTY_RendererClear) for the window. |  
-| [MTY_WindowDrawUI](MTY_WindowDrawUI) | Wrapped [`MTY_RendererDrawUI`](MTY_RendererDrawUI) for the window. |  
-| [MTY_WindowHasUITexture](MTY_WindowHasUITexture) | Wraped [`MTY_RendererHasUITexture`](MTY_RendererHasUITexture) for the window. |  
-| [MTY_WindowSetUITexture](MTY_WindowSetUITexture) | Wrapped [`MTY_RendererSetUITexture`](MTY_RendererSetUITexture) for the window. |  
+| [MTY_WindowDrawQuad](MTY_WindowDrawQuad) | Draw a quad with a raw image and [`MTY_RenderDesc`](MTY_RenderDesc). |  
+| [MTY_WindowClear](MTY_WindowClear) | Clear the window surface to a solid color. |  
+| [MTY_WindowDrawUI](MTY_WindowDrawUI) | Draw a UI with [`MTY_DrawData`](MTY_DrawData). |  
+| [MTY_WindowHasUITexture](MTY_WindowHasUITexture) | Check if a texture with `id` has been set. |  
+| [MTY_WindowSetUITexture](MTY_WindowSetUITexture) | Set an RGBA texture image for use in [`MTY_DrawData`](MTY_DrawData). |  
 | [MTY_WindowPresent](MTY_WindowPresent) | Present all pending draw operations. |  
 | [MTY_WindowGetGFX](MTY_WindowGetGFX) | Get the current graphics API in use by the window. |  
 | [MTY_WindowSetGFX](MTY_WindowSetGFX) | Set the window's graphics API. |  
+| [MTY_GetAvailableGFX](MTY_GetAvailableGFX) | Get a list of available graphics APIs on the current OS. |  
+| [MTY_GetDefaultGFX](MTY_GetDefaultGFX) | Get the default graphics API for the current OS. |  
 | [MTY_WindowGetContextState](MTY_WindowGetContextState) | Get the graphics context's current state. |  
 | [MTY_WindowGetNative](MTY_WindowGetNative) | Get the OS's native window. |  
 | [MTY_WindowSetWebView](MTY_WindowSetWebView) | Set a WebView overlaying a native window. |  
@@ -91,6 +92,13 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 ### Structures  
 | Name | Brief |  
 | ---- | ----- |  
+| [MTY_RenderDesc](MTY_RenderDesc) | Description of a render operation. |  
+| [MTY_Point](MTY_Point) | A point with an `x` and `y` coordinate. |  
+| [MTY_Rect](MTY_Rect) | A rectangle with `left`, `top`, `right`, and `bottom` coordinates. |  
+| [MTY_Vtx](MTY_Vtx) | UI vertex. |  
+| [MTY_Cmd](MTY_Cmd) | UI draw command. |  
+| [MTY_CmdList](MTY_CmdList) | UI draw command list. |  
+| [MTY_DrawData](MTY_DrawData) | UI draw data. |  
 | [MTY_KeyEvent](MTY_KeyEvent) | Key event. |  
 | [MTY_ScrollEvent](MTY_ScrollEvent) | Scroll event. |  
 | [MTY_ButtonEvent](MTY_ButtonEvent) | Button event. |  
@@ -107,6 +115,13 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 ### Enumerations  
 | Name | Brief |  
 | ---- | ----- |  
+| [MTY_GFX](MTY_GFX) | 3D graphics APIs. |  
+| [MTY_ColorFormat](MTY_ColorFormat) | Raw image color formats. |  
+| [MTY_Filter](MTY_Filter) | Quad texture filtering. |  
+| [MTY_Effect](MTY_Effect) | Quad texture effects. |  
+| [MTY_Rotation](MTY_Rotation) | Quad rotation. |  
+| [MTY_Chroma](MTY_Chroma) | Chroma subsampling for planar color formats. |  
+| [MTY_AppFlag](MTY_AppFlag) | Alternative `MTY_App` behaviors. |  
 | [MTY_EventType](MTY_EventType) | App events. |  
 | [MTY_Key](MTY_Key) | Keyboard keys. |  
 | [MTY_Mod](MTY_Mod) | Key modifiers. |  

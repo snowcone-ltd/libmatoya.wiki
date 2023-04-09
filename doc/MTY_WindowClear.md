@@ -1,4 +1,4 @@
-Wrapped [`MTY_RendererClear`](MTY_RendererClear) for the window.  
+Clear the window surface to a solid color.  
 
 ```C  
 void MTY_WindowClear(

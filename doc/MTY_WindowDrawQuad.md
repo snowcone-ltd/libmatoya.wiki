@@ -1,4 +1,4 @@
-Wrapped [`MTY_RendererDrawQuad`](MTY_RendererDrawQuad) for the window.  
+Draw a quad with a raw image and [`MTY_RenderDesc`](MTY_RenderDesc).  
 
 ```C  
 void MTY_WindowDrawQuad(

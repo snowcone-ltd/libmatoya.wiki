@@ -1,6 +1,6 @@
 HID input report from certain controllers.  
 
-If enabled via [`MTY_AppEnableHIDEvents`](MTY_AppEnableHIDEvents), all controllers except XInput controllers will generate input report events.  
+If enabled via [`MTY_APP_FLAG_HID_EVENTS`](MTY_AppFlag), all controllers except XInput controllers will generate input report events.  
 
 ```C  
 typedef struct {

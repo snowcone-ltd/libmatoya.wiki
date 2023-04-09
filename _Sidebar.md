@@ -1,7 +1,6 @@
 #### Info  
 - [Building](Building)  
 - [Contributing](Contributing)  
-- [Generic Objects](Generic-Objects)  
 #### [Modules](Home)  
 - [App](App)  
 - [Audio](Audio)  
@@ -14,7 +13,6 @@
 - [Log](Log)  
 - [Memory](Memory)  
 - [Net](Net)  
-- [Render](Render)  
 - [Struct](Struct)  
 - [System](System)  
 - [Thread](Thread)  

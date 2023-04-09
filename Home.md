@@ -11,7 +11,6 @@
 | [Log](Log) | Get logs, add logs, and set a log callback. |  
 | [Memory](Memory) | Memory allocation and manipulation. |  
 | [Net](Net) | HTTP/HTTPS, WebSocket support. |  
-| [Render](Render) | Common rendering tasks. |  
 | [Struct](Struct) | Simple data structures. |  
 | [System](System) | Functions related to the OS and current process. |  
 | [Thread](Thread) | Thread creation and synchronization, atomics. |  

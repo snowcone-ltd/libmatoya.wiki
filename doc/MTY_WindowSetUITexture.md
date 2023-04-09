@@ -1,4 +1,4 @@
-Wrapped [`MTY_RendererSetUITexture`](MTY_RendererSetUITexture) for the window.  
+Set an RGBA texture image for use in [`MTY_DrawData`](MTY_DrawData).  
 
 ```C  
 bool MTY_WindowSetUITexture(

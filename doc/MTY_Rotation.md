@@ -7,5 +7,5 @@ Quad rotation.
 | `MTY_ROTATION_180` | `2` | Rotate 180 degrees.  
 | `MTY_ROTATION_270` | `3` | Rotate 270 degrees.  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

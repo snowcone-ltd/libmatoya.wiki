@@ -1,4 +1,4 @@
-Wrapped [`MTY_RendererDrawUI`](MTY_RendererDrawUI) for the window.  
+Draw a UI with [`MTY_DrawData`](MTY_DrawData).  
 
 ```C  
 void MTY_WindowDrawUI(

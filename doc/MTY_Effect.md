@@ -6,5 +6,5 @@ Quad texture effects.
 | `MTY_EFFECT_SCANLINES` | `1` | A scanline effect simulating a 480i CRT television.  
 | `MTY_EFFECT_SHARPEN` | `2` | Sharpens bilinear filter.  
 ## See also  
-[Module: Render](Render)  
+[Module: App](App)  
 

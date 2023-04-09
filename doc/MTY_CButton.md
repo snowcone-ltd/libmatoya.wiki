@@ -18,6 +18,7 @@ Standardized controller buttons.
 | `MTY_CBUTTON_RIGHT_THUMB` | `11` | Right Thumb Stick  
 | `MTY_CBUTTON_GUIDE` | `12` | Guide Button  
 | `MTY_CBUTTON_TOUCHPAD` | `13` | Touchpad Button  
+| `MTY_CBUTTON_CAPTURE` | `14` | Capture Button (Stadia)  
 | `MTY_CBUTTON_MAX` | `64` | Maximum number of possible buttons.  
 ## See also  
 [Module: App](App)  
