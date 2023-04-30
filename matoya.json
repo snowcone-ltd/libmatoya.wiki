@@ -3239,6 +3239,39 @@
                 "details": "A GL context (WGL, GLX, EGL) must be active on the current thread for this function to work properly.",
                 "support": "Windows Linux",
                 "returns": "A pointer a function retrieved from the current GL context, or NULL if the symbol was not found."
+            },
+            {
+                "name": "MTY_RunAndYield",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_IterFunc",
+                        "name": "iter",
+                        "brief": "Function called in a loop until it returns false."
+                    },
+                    {
+                        "type": "void *",
+                        "name": "opaque",
+                        "brief": "Pointer passed to each call to `iter`."
+                    }
+                ],
+                "brief": "Runs a loop while also allowing the OS's event loop to continue to run.",
+                "details": "This function only matters when targeting the Web. If a regular `while` loop is used to block a thread, under the hood the `Worker` that is executing the WebAssembly will be blocked and can not process the JavaScript event loop. This means that the `Worker` can not communicate with the main thread via `postMessage`, and most importantly can not perform deferred cleanup via the event loop, causing memory leaks.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
+                "name": "MTY_WaitPtr",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "int32_t *",
+                        "name": "sync",
+                        "brief": "Pointer to arbitrary shared memory."
+                    }
+                ],
+                "brief": "Wait until signaled by the main JavaScript thread. Web only.",
+                "details": "When providing a `userEnv` argument to the MTY_Start JavaScript function, it may become necessary to have the WebAssembly thread wait while running asynchronous code in JavaScript. All functions supplied via the `userEnv` argument will always run on the main JavaScript thread which is not allowed to block in any way. These functions should call MTY_SignalPtr when done with their asynchronous operations on a `sync` variable, which will then unblock the WebAssembly side waiting with MTY_WaitPtr.",
+                "support": "Web"
             }
         ],
         "structs": [
@@ -3966,6 +3999,19 @@
             }
         ],
         "function_typedefs": [
+            {
+                "name": "MTY_IterFunc",
+                "type": "bool",
+                "args": [
+                    {
+                        "type": "void *",
+                        "name": "opaque",
+                        "brief": "Pointer set via MTY_RunAndYield."
+                    }
+                ],
+                "brief": "Function called in a loop by MTY_RunAndYield until it returns false.",
+                "returns": "Return true to continue iterating, false to break."
+            },
             {
                 "name": "MTY_AppFunc",
                 "type": "bool",
@@ -5258,35 +5304,6 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
-                "name": "MTY_DecompressImageAsync",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "const void *",
-                        "name": "input",
-                        "brief": "The compressed image data."
-                    },
-                    {
-                        "type": "size_t",
-                        "name": "size",
-                        "brief": "The size in bytes of `input`."
-                    },
-                    {
-                        "type": "MTY_ImageFunc",
-                        "name": "func",
-                        "brief": "Function called after decompression is finished."
-                    },
-                    {
-                        "type": "void *",
-                        "name": "opaque",
-                        "brief": "Passed to `func` when it is called."
-                    }
-                ],
-                "brief": "Decompress an image asynchronously into RGBA.",
-                "details": "This function is synchronous and functionally equivalent to MTY_DecompressImage on all platforms except the Web.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
                 "name": "MTY_CropImage",
                 "type": "void *",
                 "args": [
@@ -5343,35 +5360,6 @@
                 "brief": "Get an application's program icon as an RGBA image.",
                 "support": "Windows",
                 "returns": "The returned buffer is RGBA 8-bits per channel.\n\n The returned buffer must be destroyed with MTY_Free."
-            }
-        ],
-        "function_typedefs": [
-            {
-                "name": "MTY_ImageFunc",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "void *",
-                        "name": "image",
-                        "brief": "The decompressed image on success, or NULL if there was an error."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "width",
-                        "brief": "The width of `image`."
-                    },
-                    {
-                        "type": "uint32_t",
-                        "name": "height",
-                        "brief": "The height of `image`."
-                    },
-                    {
-                        "type": "void *",
-                        "name": "opaque",
-                        "brief": "Pointer supplied to MTY_DecompressImageAsync."
-                    }
-                ],
-                "brief": "Function called after decompression is finished."
             }
         ]
     },

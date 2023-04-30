@@ -89,6 +89,8 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_SetAppID](MTY_SetAppID) | Set the app's `id`. |  
 | [MTY_PrintEvent](MTY_PrintEvent) | Print an [`MTY_Event`](MTY_Event) to `stdout`. |  
 | [MTY_GLGetProcAddress](MTY_GLGetProcAddress) | If using [`MTY_GFX_GL`](MTY_GFX), retrieve a GL function by its name. |  
+| [MTY_RunAndYield](MTY_RunAndYield) | Runs a loop while also allowing the OS's event loop to continue to run. |  
+| [MTY_WaitPtr](MTY_WaitPtr) | Wait until signaled by the main JavaScript thread. Web only. |  
 ### Structures  
 | Name | Brief |  
 | ---- | ----- |  
@@ -140,6 +142,7 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 ### Function Typedefs  
 | Name | Brief |  
 | ---- | ----- |  
+| [MTY_IterFunc](MTY_IterFunc) | Function called in a loop by [`MTY_RunAndYield`](MTY_RunAndYield) until it returns `false`. |  
 | [MTY_AppFunc](MTY_AppFunc) | Function called once per message cycle. |  
 | [MTY_MenuItemCheckedFunc](MTY_MenuItemCheckedFunc) | Function called to test if a tray menu item should be checked. |  
 | [MTY_WMsgFunc](MTY_WMsgFunc) | Function called to add custom processing to window messages. |  

@@ -533,9 +533,8 @@ def make_links(root):
 		for ent in info.get('contexts', []):
 			links[ent] = ''
 
-	links['MTY_Context'] = 'Generic-Objects'
-	links['MTY_Device'] = 'Generic-Objects'
-	links['MTY_Surface'] = 'Generic-Objects'
+	links['MTY_Start'] = 'Building#building-for-the-web'
+	links['MTY_SignalPtr'] = 'Building#building-for-the-web'
 
 	return links
 
@@ -559,8 +558,7 @@ def wikify_entry(links, entry):
 
 	r = ' '.join(ns)
 
-	# Exception?!
-	return r.replace('Generic Objects', '[Generic Objects](Generic-Objects)')
+	return r
 
 def wikify(root, links):
 	for k, v in root.items():
@@ -752,7 +750,6 @@ def output_home_and_sidebar(root):
 	fs.write('#### Info  \n')
 	fs.write('- [Building](Building)  \n')
 	fs.write('- [Contributing](Contributing)  \n')
-	fs.write('- [Generic Objects](Generic-Objects)  \n')
 
 	fs.write('#### [Modules](Home)  \n')
 
