@@ -23,6 +23,7 @@ Use these function to create a "`libmatoya` app", which handles window creation 
 | [MTY_AppGrabMouse](MTY_AppGrabMouse) | Grab the mouse, preventing the cursor from exiting the current window. |  
 | [MTY_AppGetRelativeMouse](MTY_AppGetRelativeMouse) | Check if relative mouse mode is set. |  
 | [MTY_AppSetRelativeMouse](MTY_AppSetRelativeMouse) | Set relative mouse mode on or off. |  
+| [MTY_AppSetRGBACursor](MTY_AppSetRGBACursor) | Set the app's cursor to an RGBA image. |  
 | [MTY_AppSetPNGCursor](MTY_AppSetPNGCursor) | Set the app's cursor to a PNG image. |  
 | [MTY_AppSetCursor](MTY_AppSetCursor) | Use a cursor predefined by the OS. |  
 | [MTY_AppShowCursor](MTY_AppShowCursor) | Show or hide the cursor. |  

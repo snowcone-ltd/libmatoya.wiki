@@ -1842,6 +1842,44 @@
                 "support": "Windows macOS Android Linux Web"
             },
             {
+                "name": "MTY_AppSetRGBACursor",
+                "type": "void",
+                "args": [
+                    {
+                        "type": "MTY_App *",
+                        "name": "ctx",
+                        "brief": "The MTY_App."
+                    },
+                    {
+                        "type": "const void *",
+                        "name": "image",
+                        "brief": "A buffer holding 8-bits per channel RGBA."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "width",
+                        "brief": "Width of `image`."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "height",
+                        "brief": "Height of `image`."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "hotX",
+                        "brief": "The cursor's horizontal hotspot position."
+                    },
+                    {
+                        "type": "uint32_t",
+                        "name": "hotY",
+                        "brief": "The cursor's vertical hotspot position."
+                    }
+                ],
+                "brief": "Set the app's cursor to an RGBA image.",
+                "support": "Windows macOS Android Linux Web"
+            },
+            {
                 "name": "MTY_AppSetPNGCursor",
                 "type": "void",
                 "args": [
@@ -1939,7 +1977,7 @@
             },
             {
                 "name": "MTY_AppGrabKeyboard",
-                "type": "void",
+                "type": "bool",
                 "args": [
                     {
                         "type": "MTY_App *",
@@ -1953,8 +1991,9 @@
                     }
                 ],
                 "brief": "Grab the keyboard, capturing certain keys usually handled by the OS.",
-                "details": "The app defaults being ungrabbed. This function will attempt to route all special OS hotkeys to the app instead, i.e. ATL+TAB on Windows.",
-                "support": "Windows"
+                "details": "The app defaults being ungrabbed. This function will attempt to route all special OS hotkeys to the app instead, i.e. ATL+TAB on Windows. On macOS, MTY_APP_FLAG_HID_KEYBOARD must be set during MTY_AppCreate for this function to succeed.",
+                "support": "Windows macOS",
+                "returns": "The resulting keyboard grab state of the app."
             },
             {
                 "name": "MTY_AppGetHotkey",
@@ -7351,103 +7390,18 @@
         ],
         "functions": [
             {
-                "name": "MTY_HttpParseUrl",
-                "type": "bool",
-                "args": [
-                    {
-                        "type": "const char *",
-                        "name": "url",
-                        "brief": "URL to parse."
-                    },
-                    {
-                        "type": "char *",
-                        "name": "host",
-                        "brief": "Output hostname."
-                    },
-                    {
-                        "type": "size_t",
-                        "name": "hostSize",
-                        "brief": "Size in bytes of `host`."
-                    },
-                    {
-                        "type": "char *",
-                        "name": "path",
-                        "brief": "Output path."
-                    },
-                    {
-                        "type": "size_t",
-                        "name": "pathSize",
-                        "brief": "Size in bytes of `path`."
-                    }
-                ],
-                "brief": "Parse a URL into its components.",
-                "returns": "Returns true on success, false on failure. Call MTY_GetLog for details.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_HttpEncodeUrl",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "const char *",
-                        "name": "src",
-                        "brief": "The source string to encode."
-                    },
-                    {
-                        "type": "char *",
-                        "name": "dst",
-                        "brief": "The encoded output."
-                    },
-                    {
-                        "type": "size_t",
-                        "name": "size",
-                        "brief": "Size in bytes of `dst`."
-                    }
-                ],
-                "brief": "Encode a string with URL percent-encoding.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
-                "name": "MTY_HttpSetProxy",
-                "type": "void",
-                "args": [
-                    {
-                        "type": "const char *",
-                        "name": "proxy",
-                        "brief": "The proxy URL including the port, i.e. `http://example.com:1337`."
-                    }
-                ],
-                "brief": "Set a global proxy used by all HTTP and WebSocket requests.",
-                "support": "Windows macOS Android Linux Web"
-            },
-            {
                 "name": "MTY_HttpRequest",
                 "type": "bool",
                 "args": [
                     {
                         "type": "const char *",
-                        "name": "host",
-                        "brief": "Hostname."
-                    },
-                    {
-                        "type": "uint16_t",
-                        "name": "port",
-                        "brief": "Port. May be set to 0 to use either port 80 or 443 depending on the value of the `secure` argument."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "secure",
-                        "brief": "If true, make an HTTPS request, otherwise HTTP."
+                        "name": "url",
+                        "brief": "The URL for the request, the scheme must be either `http` or `https`."
                     },
                     {
                         "type": "const char *",
                         "name": "method",
                         "brief": "The HTTP method, i.e. `GET` or `POST`."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "path",
-                        "brief": "Path to the resource."
                     },
                     {
                         "type": "const char *",
@@ -7463,6 +7417,11 @@
                         "type": "size_t",
                         "name": "bodySize",
                         "brief": "Size in bytes of `body`."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "proxy",
+                        "brief": "The proxy URL including the port, i.e. `http://example.com:1337`, or NULL to use the OS's default proxy."
                     },
                     {
                         "type": "uint32_t",
@@ -7527,28 +7486,13 @@
                     },
                     {
                         "type": "const char *",
-                        "name": "host",
-                        "brief": "Hostname."
-                    },
-                    {
-                        "type": "uint16_t",
-                        "name": "port",
-                        "brief": "Port. May be set to 0 to use either port 80 or 443 depending on the value of the `secure` argument."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "secure",
-                        "brief": "If true, make an HTTPS request, otherwise HTTP."
+                        "name": "url",
+                        "brief": "The URL for the request, the scheme must be either `http` or `https`."
                     },
                     {
                         "type": "const char *",
                         "name": "method",
                         "brief": "The HTTP method, i.e. `GET` or `POST`."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "path",
-                        "brief": "Path to the resource."
                     },
                     {
                         "type": "const char *",
@@ -7562,8 +7506,13 @@
                     },
                     {
                         "type": "size_t",
-                        "name": "size",
-                        "brief": ""
+                        "name": "bodySize",
+                        "brief": "Size in bytes of `body`."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "proxy",
+                        "brief": "The proxy URL including the port, i.e. `http://example.com:1337`, or NULL to use the OS's default proxy."
                     },
                     {
                         "type": "uint32_t",
@@ -7628,28 +7577,18 @@
                 "args": [
                     {
                         "type": "const char *",
-                        "name": "host",
-                        "brief": "Hostname."
-                    },
-                    {
-                        "type": "uint16_t",
-                        "name": "port",
-                        "brief": "Port. May be set to 0 to use either port 80 or 443 depending on the value of the `secure` argument."
-                    },
-                    {
-                        "type": "bool",
-                        "name": "secure",
-                        "brief": "If true, make a WSS connection, otherwise WS."
-                    },
-                    {
-                        "type": "const char *",
-                        "name": "path",
-                        "brief": "Path to the resource."
+                        "name": "url",
+                        "brief": "The URL for the WebSocket, the scheme must be either `ws` or `wss`."
                     },
                     {
                         "type": "const char *",
                         "name": "headers",
                         "brief": "HTTP header key/value pairs in the format `Key:Value` separated by newline characters.\n\n May be NULL for no additional headers."
+                    },
+                    {
+                        "type": "const char *",
+                        "name": "proxy",
+                        "brief": "The proxy URL including the port, i.e. `http://example.com:1337`, or NULL to use the OS's default proxy."
                     },
                     {
                         "type": "uint32_t",

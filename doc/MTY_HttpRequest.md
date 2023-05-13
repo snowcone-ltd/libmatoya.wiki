@@ -4,14 +4,12 @@ Only `Content-Encoding: gzip` is supported for compression.
 
 ```C  
 bool MTY_HttpRequest(
-    const char * host,
-    uint16_t     port,
-    bool         secure,
+    const char * url,
     const char * method,
-    const char * path,
     const char * headers,
     const void * body,
     size_t       bodySize,
+    const char * proxy,
     uint32_t     timeout,
     void **      response,
     size_t *     responseSize,
@@ -19,25 +17,13 @@ bool MTY_HttpRequest(
 );
 ```  
 ## Parameters  
-**`host` (`const char *`)**  
+**`url` (`const char *`)**  
 
-Hostname.  
-###  
-**`port` (`uint16_t`)**  
-
-Port. May be set to 0 to use either port 80 or 443 depending on the value of the `secure` argument.  
-###  
-**`secure` (`bool`)**  
-
-If `true`, make an HTTPS request, otherwise HTTP.  
+The URL for the request, the scheme must be either `http` or `https`.  
 ###  
 **`method` (`const char *`)**  
 
 The HTTP method, i.e. `GET` or `POST`.  
-###  
-**`path` (`const char *`)**  
-
-Path to the resource.  
 ###  
 **`headers` (`const char *`)**  
 
@@ -52,6 +38,10 @@ Request payload.
 **`bodySize` (`size_t`)**  
 
 Size in bytes of `body`.  
+###  
+**`proxy` (`const char *`)**  
+
+The proxy URL including the port, i.e. `http://example.com:1337`, or `NULL` to use the OS's default proxy.  
 ###  
 **`timeout` (`uint32_t`)**  
 

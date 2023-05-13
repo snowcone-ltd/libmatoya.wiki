@@ -2,37 +2,27 @@ Connect to a WebSocket endpoint.
 
 ```C  
 MTY_WebSocket *MTY_WebSocketConnect(
-    const char * host,
-    uint16_t     port,
-    bool         secure,
-    const char * path,
+    const char * url,
     const char * headers,
+    const char * proxy,
     uint32_t     timeout,
     uint16_t *   upgradeStatus
 );
 ```  
 ## Parameters  
-**`host` (`const char *`)**  
+**`url` (`const char *`)**  
 
-Hostname.  
-###  
-**`port` (`uint16_t`)**  
-
-Port. May be set to 0 to use either port 80 or 443 depending on the value of the `secure` argument.  
-###  
-**`secure` (`bool`)**  
-
-If `true`, make a WSS connection, otherwise WS.  
-###  
-**`path` (`const char *`)**  
-
-Path to the resource.  
+The URL for the WebSocket, the scheme must be either `ws` or `wss`.  
 ###  
 **`headers` (`const char *`)**  
 
 HTTP header key/value pairs in the format `Key:Value` separated by newline characters.
 
  May be `NULL` for no additional headers.  
+###  
+**`proxy` (`const char *`)**  
+
+The proxy URL including the port, i.e. `http://example.com:1337`, or `NULL` to use the OS's default proxy.  
 ###  
 **`timeout` (`uint32_t`)**  
 

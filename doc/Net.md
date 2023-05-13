@@ -5,9 +5,6 @@ These functions are capable of making secure connections.
 ### Functions  
 | Name | Brief |  
 | ---- | ----- |  
-| [MTY_HttpParseUrl](MTY_HttpParseUrl) | Parse a URL into its components. |  
-| [MTY_HttpEncodeUrl](MTY_HttpEncodeUrl) | Encode a string with URL percent-encoding. |  
-| [MTY_HttpSetProxy](MTY_HttpSetProxy) | Set a global proxy used by all HTTP and WebSocket requests. |  
 | [MTY_HttpRequest](MTY_HttpRequest) | Make a synchronous HTTP request. |  
 | [MTY_HttpAsyncCreate](MTY_HttpAsyncCreate) | Create a global asynchronous HTTP thread pool. |  
 | [MTY_HttpAsyncDestroy](MTY_HttpAsyncDestroy) | Destroy the global HTTP thread pool. |  
